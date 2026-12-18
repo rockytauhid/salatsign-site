@@ -21,7 +21,7 @@ Set `SITE_URL` to the final HTTPS origin during the build to emit canonical, alt
 docker compose up --build -d
 ```
 
-The site is served on port 8080. Configure HTTPS and the public domain in the reverse proxy. The container does not request or manage certificates.
+The container joins the existing external `proxy-net` Docker network and is reachable there as `salatsign-site` on port 8080. Create `proxy-net` before starting the stack. Configure the reverse proxy to target `salatsign-site:8080` and manage HTTPS and the public domain there. The container health check uses `/healthz`. The container does not request or manage certificates.
 
 ## Product content and screenshots
 

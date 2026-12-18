@@ -1,6 +1,16 @@
 services:
   salatsign-site:
-    build: .
-    ports:
-      - "8080:8080"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rocky-salatsign-site:local
     restart: unless-stopped
+    networks:
+      proxy-net:
+        aliases:
+          - salatsign-site
+
+networks:
+  proxy-net:
+    external: true
+    name: proxy-net
