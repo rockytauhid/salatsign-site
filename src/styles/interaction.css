@@ -1,11 +1,11 @@
-/* Edge-to-edge line art sits behind the hero copy with a soft moving reveal. */
+/* Wide line art sits behind the hero copy with a soft moving spotlight reveal. */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(17rem,.82fr);gap:clamp(2rem,6vw,6rem);align-items:center;min-height:0;padding-block:5rem 4.5rem}
-.hero-line-art{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;overflow:hidden;transform:translateX(-50%);--spot-x:50%;--spot-y:68%;pointer-events:none}
-.hero-line-art__dim,.hero-line-art__glow{position:absolute;inset:0;background-position:center bottom;background-size:100% auto;background-repeat:no-repeat}
+.hero-line-art{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;overflow:hidden;transform:translateX(-50%);--spot-x:78%;--spot-y:68%;--art-offset:clamp(2rem,8vw,7rem);pointer-events:none}
+.hero-line-art__dim,.hero-line-art__glow{position:absolute;inset:0;background-position:center calc(100% + var(--art-offset));background-size:auto 900px;background-repeat:no-repeat}
 .hero-line-art__dim{background-image:url('/images/salatsign/mosque-line-dark.png');filter:brightness(.3);opacity:.72}
 .hero-line-art__glow{background-image:url('/images/salatsign/mosque-line-dark.png');filter:brightness(1.1) drop-shadow(0 0 1.2rem color-mix(in srgb,var(--gold) 28%,transparent));mask-image:radial-gradient(circle 27rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%);-webkit-mask-image:radial-gradient(circle 27rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%)}
-html[data-theme=light] .hero-line-art__dim{background-image:url('/images/salatsign/mosque-line-light.png');filter:brightness(.42);opacity:.58}
-html[data-theme=light] .hero-line-art__glow{background-image:url('/images/salatsign/mosque-line-light.png');filter:brightness(1.16) drop-shadow(0 0 1.2rem color-mix(in srgb,var(--gold) 23%,transparent))}
+html[data-theme=light] .hero-line-art__dim{background-image:url('/images/salatsign/mosque-line-light.png');filter:brightness(1);opacity:.12}
+html[data-theme=light] .hero-line-art__glow{background-image:url('/images/salatsign/mosque-line-light.png');filter:brightness(1) drop-shadow(0 0 1rem color-mix(in srgb,var(--gold) 12%,transparent));opacity:.5}
 .hero-copy,.hero-art{position:relative;z-index:1}
 .hero-copy{max-width:48rem}
 .hero h1{max-width:12ch}
@@ -27,5 +27,5 @@ html[data-theme=light] .hero-line-art__glow{background-image:url('/images/salats
 .phone-screen{overflow:hidden;border-radius:1.55rem;background:#07120c;aspect-ratio:860/1800}
 .phone-screen img{display:block;width:100%;height:100%;object-fit:cover}
 .phone-shot figcaption{width:min(100%,18rem);text-align:center}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:1.5rem;padding-block:4.5rem 3.5rem}.hero-art{align-self:start;justify-content:flex-start;min-height:0;padding-bottom:0}.hero-line-art__glow{mask-image:radial-gradient(circle 22rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%);-webkit-mask-image:radial-gradient(circle 22rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%)}.showcase-grid{grid-template-columns:1fr}.screen-deck-figure{grid-row:1;padding-top:3rem}}
-@media(max-width:520px){.hero{padding-block:3.6rem 3rem}.hero-line-art__dim{opacity:.45}.hero-line-art__glow{mask-image:radial-gradient(circle 17rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%);-webkit-mask-image:radial-gradient(circle 17rem at var(--spot-x) var(--spot-y),#000 0%,#000 38%,transparent 100%)}.hero-art .hero-actions{justify-content:flex-start}.screen-deck-figure{padding-top:2.25rem}.phone-frame{width:min(100%,16rem);border-radius:1.9rem}.phone-screen{border-radius:1.35rem}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:1.5rem;padding-block:4.5rem 3.5rem}.hero-art{align-self:start;justify-content:flex-start;min-height:0;padding-bottom:0}.hero-line-art__glow{display:none}.showcase-grid{grid-template-columns:1fr}.screen-deck-figure{grid-row:1;padding-top:3rem}}
+@media(max-width:520px){.hero{padding-block:3.6rem 3rem}.hero-line-art__dim{filter:brightness(.3);opacity:.3}html[data-theme=light] .hero-line-art__dim{filter:brightness(1);opacity:.12}.hero-art .hero-actions{justify-content:flex-start}.screen-deck-figure{padding-top:2.25rem}.phone-frame{width:min(100%,16rem);border-radius:1.9rem}.phone-screen{border-radius:1.35rem}}

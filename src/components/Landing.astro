@@ -65,13 +65,28 @@ import { gsap } from 'gsap';
 
 const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
 if (heroArt) {
-  const spotlight = { x: 50, y: 68 };
+  const spotlightButton = document.querySelector<HTMLElement>('.hero-actions .store-button');
+  const getButtonSpot = () => {
+    const artBounds = heroArt.getBoundingClientRect();
+    const buttonBounds = spotlightButton?.getBoundingClientRect();
+    return buttonBounds ? {
+      x: ((buttonBounds.left + buttonBounds.width / 2 - artBounds.left) / artBounds.width) * 100,
+      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top) / artBounds.height) * 100,
+    } : { x: 78, y: 68 };
+  };
+  const spotlight = getButtonSpot();
   const updateSpotlight = () => {
     heroArt.style.setProperty('--spot-x', `${spotlight.x}%`);
     heroArt.style.setProperty('--spot-y', `${spotlight.y}%`);
   };
   const moveSpotX = gsap.quickTo(spotlight, 'x', { duration: 0.38, ease: 'power2.out', onUpdate: updateSpotlight });
   const moveSpotY = gsap.quickTo(spotlight, 'y', { duration: 0.38, ease: 'power2.out', onUpdate: updateSpotlight });
+  const pointAtButton = () => {
+    const point = getButtonSpot();
+    moveSpotX(point.x);
+    moveSpotY(point.y);
+  };
+  window.addEventListener('resize', pointAtButton, { passive: true });
   heroArt.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const bounds = heroArt.getBoundingClientRect();
