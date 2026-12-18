@@ -1,0 +1,24 @@
+/* The selected TV image now lives in the interactive deck below the hero. */
+.hero{display:block;min-height:0;padding-block:7rem 6rem}
+.hero-copy{max-width:58rem}
+.hero h1{max-width:14ch}
+.showcase-grid{grid-template-columns:.76fr 1.24fr;align-items:start}
+.screen-list-index{color:var(--accent)}
+.screen-deck-figure{margin:0;padding-top:2.2rem}
+.screen-stack{position:relative;isolation:isolate;aspect-ratio:16/9;margin-bottom:7.5rem}
+.screen-card{position:absolute;top:var(--stack-fallback-y);left:0;width:100%;height:auto;aspect-ratio:16/9;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,#263a30);border-radius:.75rem;background:#07120c;box-shadow:0 1.5rem 3rem #0005;color:#fff;font:inherit;text-align:left;cursor:pointer;transform-origin:50% 50%;will-change:transform}
+.screen-stack.is-enhanced .screen-card{top:0}
+.screen-card img{width:100%;height:100%;object-fit:cover}
+.screen-card-label{position:absolute;top:.65rem;left:.7rem;display:inline-flex;align-items:center;gap:.55rem;max-width:calc(100% - 1.4rem);padding:.4rem .65rem;border:1px solid #ffffff36;border-radius:.35rem;background:#07120cdb;color:#fff;font-size:.68rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.screen-card-label b{color:var(--gold);font-size:.62rem;letter-spacing:.06em}
+.screen-card[aria-pressed=true]{border-color:var(--accent);box-shadow:0 1.75rem 3rem #0007,0 0 0 1px var(--accent)}
+.screen-stack:focus-within .screen-card:focus-visible{z-index:20!important}
+.screen-deck-figure figcaption{margin-top:.9rem;color:var(--muted);font-size:.72rem}
+.phone-shot{margin:0;padding:0;background:none;border:0;display:flex;flex-direction:column;align-items:center}
+.phone-frame{width:min(100%,18rem);padding:.55rem;border:1px solid #53645a;border-radius:2.2rem;background:#0a100d;box-shadow:0 2rem 4rem #0006}
+.phone-earpiece{display:block;width:3.4rem;height:.38rem;margin:.18rem auto .55rem;border-radius:1rem;background:#030705}
+.phone-screen{overflow:hidden;border-radius:1.55rem;background:#07120c;aspect-ratio:860/1800}
+.phone-screen img{display:block;width:100%;height:100%;object-fit:cover}
+.phone-shot figcaption{width:min(100%,18rem);text-align:center}
+@media(max-width:800px){.hero{padding-block:5rem 4rem}.showcase-grid{grid-template-columns:1fr}.screen-deck-figure{grid-row:1;padding-top:1rem}}
+@media(max-width:520px){.hero{padding-block:3.6rem 3rem}.screen-deck-figure{padding-top:.25rem}.screen-card-label{top:.4rem;left:.45rem;padding:.32rem .45rem;font-size:.6rem}.phone-frame{width:min(100%,16rem);border-radius:1.9rem}.phone-screen{border-radius:1.35rem}}

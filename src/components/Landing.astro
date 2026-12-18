@@ -14,15 +14,134 @@ const screens = [
 ];
 ---
 <SiteLayout lang={lang} path={home} alternate={lang === 'id' ? '/' : '/id/'} title={lang === 'id' ? 'SalatSign — Layar informasi masjid' : 'SalatSign — Mosque prayer-time signage'} description={c.intro}>
-<header class="site-header wrap"><a class="wordmark" href={home} aria-label="SalatSign home"><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><nav aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}><a class="nav-link" href={privacy}>{c.privacy}</a><a class="nav-link" href={support}>{c.support}</a><a class="language-link" href={lang === 'id' ? '/' : '/id/'} lang={lang === 'id' ? 'en-AU' : 'id'}>{lang === 'id' ? 'EN' : 'ID'}</a><button class="theme-toggle" type="button" data-theme-toggle hidden aria-label={c.theme}><span class="theme-icon" aria-hidden="true">◐</span></button></nav></header>
+<header class="site-header wrap">
+  <a class="wordmark" href={home} aria-label="SalatSign home"><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a>
+  <nav aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}><a class="nav-link" href={privacy}>{c.privacy}</a><a class="nav-link" href={support}>{c.support}</a><a class="language-link" href={lang === 'id' ? '/' : '/id/'} lang={lang === 'id' ? 'en-AU' : 'id'}>{lang === 'id' ? 'EN' : 'ID'}</a><button class="theme-toggle" type="button" data-theme-toggle hidden aria-label={c.theme}><span class="theme-icon" aria-hidden="true">◐</span></button></nav>
+</header>
 <main>
-  <section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span>{c.eyebrow}</p><h1 id="hero-title">{c.title}</h1><p class="hero-intro">{c.intro}</p><div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div></div><figure class="tv-scene hero-screen"><div class="tv-bezel"><div class="screen"><img src="/images/salatsign/dark/schedule.png" alt={lang === 'id' ? 'Tampilan jadwal salat SalatSign di layar TV' : 'SalatSign prayer schedule displayed on a TV'} width="1920" height="1080" fetchpriority="high"/><span class="screen-live"><i></i>{lang === 'id' ? 'TAMPILAN TV' : 'ON THE TV'}</span></div></div><figcaption>{lang === 'id' ? 'Tampilan masjid yang jelas dan tenang.' : 'A clear, calm display for your mosque.'}</figcaption></figure></section>
-  <section class="showcase section-pad" aria-labelledby="showcase-title"><div class="wrap showcase-grid"><div class="section-heading"><p class="eyebrow">01 / {c.sections[1]}</p><h2 id="showcase-title">{c.featuresTitle}</h2><p>{c.featureIntro}</p><div class="screen-list" role="group" aria-label={lang === 'id' ? 'Pilih tampilan layar' : 'Choose a screen'}>{screens.map((screen, i) => <button type="button" data-screen={screen.key} data-caption={screen.label} aria-pressed={i === 0 ? 'true' : 'false'}>{String(i + 1).padStart(2, '0')}<span>{screen.label}</span><b aria-hidden="true">↗</b></button>)}</div><p class="screen-caption" data-screen-caption>{screens[0].label}</p><noscript><p>{lang === 'id' ? 'JavaScript diperlukan untuk mengganti pratinjau layar.' : 'JavaScript is needed to switch the screen preview.'}</p></noscript></div><figure class="tv-scene showcase-screen"><div class="tv-bezel"><div class="screen"><img data-featured-screen data-key="schedule" src="/images/salatsign/dark/schedule.png" alt={lang === 'id' ? 'Pratinjau tampilan SalatSign' : 'SalatSign screen preview'} width="1920" height="1080" loading="lazy"/></div></div><figcaption>{lang === 'id' ? 'Pratinjau tampilan' : 'Screen preview'}</figcaption></figure></div></section>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span>{c.eyebrow}</p>
+      <h1 id="hero-title">{c.title}</h1>
+      <p class="hero-intro">{c.intro}</p>
+      <div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div>
+    </div>
+  </section>
+  <section class="showcase section-pad" aria-labelledby="showcase-title">
+    <div class="wrap showcase-grid">
+      <div class="section-heading">
+        <p class="eyebrow">01 / {c.sections[1]}</p>
+        <h2 id="showcase-title">{c.featuresTitle}</h2>
+        <p>{c.featureIntro}</p>
+        <div class="screen-list" role="group" aria-label={lang === 'id' ? 'Pilih tampilan layar' : 'Choose a screen'}>
+          {screens.map((screen, i) => <button type="button" data-screen={screen.key} data-caption={screen.label} aria-pressed={i === 0 ? 'true' : 'false'}><span class="screen-list-index">{String(i + 1).padStart(2, '0')}</span><span>{screen.label}</span><b aria-hidden="true">↗</b></button>)}
+        </div>
+        <p class="screen-caption" data-screen-caption>{screens[0].label}</p>
+        <noscript><p>{lang === 'id' ? 'JavaScript diperlukan untuk mengganti pratinjau layar.' : 'JavaScript is needed to change the selected screen.'}</p></noscript>
+      </div>
+      <figure class="screen-deck-figure">
+        <div class="screen-stack" data-screen-stack style={`--stack-count:${screens.length}`} role="group" aria-label={lang === 'id' ? 'Pratinjau layar SalatSign. Pilih kartu untuk menampilkannya di depan.' : 'SalatSign screen previews. Select a card to bring it to the front.'}>
+          {screens.map((screen, i) => <button type="button" class="screen-card" data-screen-card data-key={screen.key} data-caption={screen.label} style={`--stack-fallback-y:${(screens.length - i - 1) * 24}px;z-index:${screens.length - i}`} aria-label={`${String(i + 1).padStart(2, '0')}. ${screen.label}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src={`/images/salatsign/dark/${screen.key}.png`} alt="" width="1920" height="1080" loading="lazy"/><span class="screen-card-label"><b>{String(i + 1).padStart(2, '0')}</b>{screen.label}</span></button>)}
+        </div>
+        <figcaption data-screen-caption-figure>{lang === 'id' ? 'Pilih kartu untuk melihat tampilan.' : 'Choose a card to bring its screen forward.'}</figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="features section-pad wrap" aria-labelledby="features-title"><div class="section-intro"><p class="eyebrow">02 / {c.sections[0]}</p><h2 id="features-title">{c.sections[2]}</h2><p>{c.featureIntro}</p></div><div class="feature-list">{c.features.map((f, i) => <article class="feature-row"><span class="feature-index">0{i + 1}</span><div><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="feature-arrow" aria-hidden="true">↗</span></article>)}</div></section>
   <section class="quiet-band section-pad"><div class="wrap quiet-grid"><div><p class="eyebrow">03 / {c.sections[3]}</p><h2>{c.sections[3]}</h2><p>{lang === 'id' ? 'Tampilan meredup dan menjadi tenang selama waktu salat agar perhatian tetap terjaga.' : 'The display settles into a near-black screen during prayer, keeping the room calm and attention where it belongs.'}</p></div><div class="quiet-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">✳</span><span class="orbit-label">SILENT<br/>BY DESIGN</span></div></div></section>
-  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol><p class="open-source">{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p></div><figure class="phone-shot"><img src="/images/salatsign/dark/controller.png" alt={lang === 'id' ? 'Pengendali SalatSign melalui browser ponsel' : 'SalatSign phone controller in a mobile browser'} width="1920" height="1080" loading="lazy"/><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
+  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol><p class="open-source">{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><img data-phone-controller src="/images/salatsign/dark/controller.png" alt={lang === 'id' ? 'Pengendali SalatSign melalui browser ponsel' : 'SalatSign phone controller in a mobile browser'} width="860" height="1800" loading="lazy"/></div></div><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
   <section class="faq section-pad"><div class="wrap faq-grid"><div><p class="eyebrow">05 / {c.sections[4]}</p><h2>{c.faqTitle}</h2><p>{lang === 'id' ? 'Hal-hal yang sebaiknya diketahui sebelum digunakan.' : 'A few helpful details before you get started.'}</p></div><div class="faq-list">{c.faqs.map((faq) => <details><summary>{faq[0]}<span aria-hidden="true">＋</span></summary><p>{faq[1]}</p></details>)}</div></div></section>
   <section class="closing wrap"><p class="eyebrow">SALATSIGN · {lang === 'id' ? 'UNTUK MASJID' : 'FOR YOUR MOSQUE'}</p><h2>{c.closing}</h2><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-main"><a class="wordmark" href={home}><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><p>{c.footerNote}</p><nav aria-label={lang === 'id' ? 'Tautan footer' : 'Footer links'}><a href={privacy}>{c.privacy}</a><a href={support}>{c.support}</a><a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></nav></div><div class="wrap footer-credits"><span>© {new Date().getFullYear()} Rocky Tauhid</span><span>{lang === 'id' ? 'Kredit' : 'Credits'}: Tanzil · Saheeh International · Kementerian Agama RI · Amiri</span><span>GPL-3.0-or-later</span></div></footer>
 </SiteLayout>
+
+<script>
+import { gsap } from 'gsap';
+
+const stack = document.querySelector<HTMLElement>('[data-screen-stack]');
+if (stack) {
+  const deck = stack;
+  const cards = Array.from(deck.querySelectorAll<HTMLButtonElement>('[data-screen-card]'));
+  const selectors = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-screen]'));
+  const count = cards.length;
+  let order: string[] = cards.map((card) => card.dataset.key ?? '');
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stepSize = () => Math.round(Math.min(28, Math.max(19, deck.getBoundingClientRect().width * 0.045)));
+  const yFor = (key: string) => (count - 1 - order.indexOf(key)) * stepSize();
+  const rotationFor = (key: string) => (count - 1 - order.indexOf(key)) * -0.22;
+
+  function arrange(animate = true, selectedKey = '') {
+    deck.style.marginBottom = `${(count - 1) * stepSize()}px`;
+    deck.classList.add('is-enhanced');
+    cards.forEach((card) => {
+      const key = card.dataset.key ?? '';
+      const isSelected = key === order[0];
+      const targetY = yFor(key);
+      const targetRotation = rotationFor(key);
+      card.style.zIndex = String(count - order.indexOf(key));
+      card.setAttribute('aria-pressed', String(isSelected));
+      if (animate && !reducedMotion) {
+        gsap.to(card, { y: targetY, rotation: targetRotation, scale: 1, duration: 0.62, ease: 'power3.inOut', overwrite: 'auto', delay: key === selectedKey ? 0 : 0.045 * Math.abs(order.indexOf(key) - 1) });
+      } else {
+        gsap.set(card, { y: targetY, rotation: targetRotation, scale: 1 });
+      }
+    });
+    selectors.forEach((selector) => selector.setAttribute('aria-pressed', String(selector.dataset.screen === order[0])));
+    const caption = cards.find((card) => card.dataset.key === order[0])?.dataset.caption ?? '';
+    document.querySelectorAll<HTMLElement>('[data-screen-caption], [data-screen-caption-figure]').forEach((node) => { node.textContent = caption; });
+  }
+
+  function activate(key: string | undefined) {
+    if (!key || key === order[0]) return;
+    order = [key, ...order.filter((item) => item !== key)];
+    arrange(true, key);
+  }
+
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: reduce)', () => {
+    reducedMotion = true;
+    gsap.killTweensOf(cards);
+    arrange(false);
+    return () => { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  });
+  motion.add('(prefers-reduced-motion: no-preference)', () => { reducedMotion = false; });
+
+  cards.forEach((card) => {
+    const lift = () => {
+      const key = card.dataset.key ?? '';
+      if (reducedMotion || key === order[0]) return;
+      card.style.zIndex = String(count + 1);
+      gsap.to(card, { y: yFor(key) - 14, scale: 1.012, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+    };
+    const settle = () => {
+      const key = card.dataset.key ?? '';
+      card.style.zIndex = String(count - order.indexOf(key));
+      if (reducedMotion) return;
+      gsap.to(card, { y: yFor(key), scale: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+    };
+    card.addEventListener('pointerenter', lift);
+    card.addEventListener('pointerleave', settle);
+    card.addEventListener('focus', lift);
+    card.addEventListener('blur', settle);
+    card.addEventListener('click', () => activate(card.dataset.key));
+  });
+  selectors.forEach((selector) => selector.addEventListener('click', () => activate(selector.dataset.screen)));
+
+  const updateThemeImages = () => {
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    cards.forEach((card) => {
+      const image = card.querySelector<HTMLImageElement>('img');
+      if (image) image.src = `/images/salatsign/${theme}/${card.dataset.key}.png`;
+    });
+    const phoneImage = document.querySelector<HTMLImageElement>('[data-phone-controller]');
+    if (phoneImage) phoneImage.src = `/images/salatsign/${theme}/controller.png`;
+  };
+  new MutationObserver(updateThemeImages).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const resizeObserver = new ResizeObserver(() => arrange(false));
+  resizeObserver.observe(deck);
+  updateThemeImages();
+  arrange(false);
+}
+</script>

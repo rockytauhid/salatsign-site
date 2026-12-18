@@ -18,24 +18,3 @@ if (toggle) {
   });
   updateLabel();
 }
-
-document.querySelectorAll('[data-screen]').forEach(button => {
-  button.addEventListener('click', () => {
-    const featured = document.querySelector('[data-featured-screen]');
-    const key = button.dataset.screen;
-    if (!featured || !key) return;
-    featured.dataset.key = key;
-    featured.src = `/images/salatsign/${document.documentElement.dataset.theme}/${key}.png`;
-    document.querySelectorAll('[data-screen]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    const caption = document.querySelector('[data-screen-caption]');
-    if (caption) caption.textContent = button.dataset.caption || '';
-  });
-});
-
-new MutationObserver(() => {
-  const selected = document.querySelector('[data-screen][aria-pressed="true"]');
-  const featured = document.querySelector('[data-featured-screen]');
-  if (selected && featured?.dataset.key) {
-    featured.src = `/images/salatsign/${document.documentElement.dataset.theme}/${featured.dataset.key}.png`;
-  }
-}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
