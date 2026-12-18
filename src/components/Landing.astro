@@ -26,6 +26,18 @@ const screens = [
       <p class="hero-intro">{c.intro}</p>
       <div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div>
     </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="mosque-ground" d="M34 360H486"/>
+        <path class="mosque-building" d="M123 360V239H397V360H123Z"/>
+        <path class="mosque-dome" d="M166 239C176 170 217 133 260 121C303 133 344 170 354 239H166Z"/>
+        <path class="mosque-minaret" d="M69 360V150L87 119L105 150V360H69ZM415 360V150L433 119L451 150V360H415Z"/>
+        <path class="mosque-minaret-cap" d="M69 164H105M415 164H451M260 121V94"/>
+        <path class="mosque-arch" d="M223 360V307C223 282 239 265 260 265C281 265 297 282 297 307V360"/>
+        <path class="mosque-window" d="M151 281V269C151 255 161 245 174 245C187 245 197 255 197 269V281M323 281V269C323 255 333 245 346 245C359 245 369 255 369 269V281"/>
+        <path class="mosque-crescent" d="M269 45C247 48 235 71 244 91C251 106 270 112 285 104C265 105 253 91 254 75C255 62 261 52 269 45Z"/>
+      </svg>
+    </div>
   </section>
   <section class="showcase section-pad" aria-labelledby="showcase-title">
     <div class="wrap showcase-grid">
@@ -41,9 +53,8 @@ const screens = [
       </div>
       <figure class="screen-deck-figure">
         <div class="screen-stack" data-screen-stack style={`--stack-count:${screens.length}`} role="group" aria-label={lang === 'id' ? 'Pratinjau layar SalatSign. Pilih kartu untuk menampilkannya di depan.' : 'SalatSign screen previews. Select a card to bring it to the front.'}>
-          {screens.map((screen, i) => <button type="button" class="screen-card" data-screen-card data-key={screen.key} data-caption={screen.label} style={`--stack-fallback-y:${(screens.length - i - 1) * 24}px;z-index:${screens.length - i}`} aria-label={`${String(i + 1).padStart(2, '0')}. ${screen.label}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src={`/images/salatsign/dark/${screen.key}.png`} alt="" width="1920" height="1080" loading="lazy"/><span class="screen-card-label"><b>{String(i + 1).padStart(2, '0')}</b>{screen.label}</span></button>)}
+          {screens.map((screen, i) => <button type="button" class="screen-card" data-screen-card data-key={screen.key} data-caption={screen.label} style={`--stack-fallback-y:${(screens.length - i - 1) * 24}px;z-index:${screens.length - i}`} aria-label={`${String(i + 1).padStart(2, '0')}. ${screen.label}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src={`/images/salatsign/dark/${screen.key}.png`} alt="" width="1920" height="1080" loading="lazy"/></button>)}
         </div>
-        <figcaption data-screen-caption-figure>{lang === 'id' ? 'Pilih kartu untuk melihat tampilan.' : 'Choose a card to bring its screen forward.'}</figcaption>
       </figure>
     </div>
   </section>
@@ -70,8 +81,6 @@ if (stack) {
 
   const stepSize = () => Math.round(Math.min(28, Math.max(19, deck.getBoundingClientRect().width * 0.045)));
   const yFor = (key: string) => (count - 1 - order.indexOf(key)) * stepSize();
-  const rotationFor = (key: string) => (count - 1 - order.indexOf(key)) * -0.22;
-
   function arrange(animate = true, selectedKey = '') {
     deck.style.marginBottom = `${(count - 1) * stepSize()}px`;
     deck.classList.add('is-enhanced');
@@ -79,13 +88,12 @@ if (stack) {
       const key = card.dataset.key ?? '';
       const isSelected = key === order[0];
       const targetY = yFor(key);
-      const targetRotation = rotationFor(key);
       card.style.zIndex = String(count - order.indexOf(key));
       card.setAttribute('aria-pressed', String(isSelected));
       if (animate && !reducedMotion) {
-        gsap.to(card, { y: targetY, rotation: targetRotation, scale: 1, duration: 0.62, ease: 'power3.inOut', overwrite: 'auto', delay: key === selectedKey ? 0 : 0.045 * Math.abs(order.indexOf(key) - 1) });
+        gsap.to(card, { y: targetY, scale: 1, duration: 0.62, ease: 'power3.inOut', overwrite: 'auto', delay: key === selectedKey ? 0 : 0.045 * Math.abs(order.indexOf(key) - 1) });
       } else {
-        gsap.set(card, { y: targetY, rotation: targetRotation, scale: 1 });
+        gsap.set(card, { y: targetY, scale: 1 });
       }
     });
     selectors.forEach((selector) => selector.setAttribute('aria-pressed', String(selector.dataset.screen === order[0])));
@@ -112,14 +120,13 @@ if (stack) {
     const lift = () => {
       const key = card.dataset.key ?? '';
       if (reducedMotion || key === order[0]) return;
-      card.style.zIndex = String(count + 1);
-      gsap.to(card, { y: yFor(key) - 14, scale: 1.012, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(card, { y: yFor(key) - 9, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
     };
     const settle = () => {
       const key = card.dataset.key ?? '';
       card.style.zIndex = String(count - order.indexOf(key));
       if (reducedMotion) return;
-      gsap.to(card, { y: yFor(key), scale: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(card, { y: yFor(key), duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
     };
     card.addEventListener('pointerenter', lift);
     card.addEventListener('pointerleave', settle);

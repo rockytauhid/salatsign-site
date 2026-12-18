@@ -1,9 +1,19 @@
 /* The selected TV image now lives in the interactive deck below the hero. */
-.hero{display:block;min-height:0;padding-block:7rem 6rem}
-.hero-copy{max-width:58rem}
-.hero h1{max-width:14ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(17rem,.82fr);gap:clamp(2rem,6vw,6rem);align-items:center;min-height:0;padding-block:5rem 4.5rem}
+.hero-copy{max-width:48rem}
+.hero h1{max-width:12ch}
+.hero-art{display:grid;place-items:center;min-height:20rem;color:var(--accent)}
+.hero-art svg{display:block;width:min(100%,31rem);height:auto;overflow:visible}
+.mosque-ground{stroke:var(--line);stroke-width:2}
+.mosque-building,.mosque-minaret{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.mosque-dome{fill:var(--raised);stroke:var(--accent);stroke-width:2.5}
+.mosque-minaret-cap,.mosque-arch,.mosque-window{stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mosque-arch{fill:none}
+.mosque-window{fill:var(--surface)}
+.mosque-crescent{fill:var(--gold)}
 .showcase-grid{grid-template-columns:.76fr 1.24fr;align-items:start}
 .screen-list-index{color:var(--accent)}
+.screen-list button[aria-pressed=true] span:not(.screen-list-index){color:var(--gold);font-weight:600}
 .screen-deck-figure{margin:0;padding-top:2.2rem}
 .screen-stack{position:relative;isolation:isolate;aspect-ratio:16/9;margin-bottom:7.5rem}
 .screen-card{position:absolute;top:var(--stack-fallback-y);left:0;width:100%;height:auto;aspect-ratio:16/9;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,#263a30);border-radius:.75rem;background:#07120c;box-shadow:0 1.5rem 3rem #0005;color:#fff;font:inherit;text-align:left;cursor:pointer;transform-origin:50% 50%;will-change:transform}
@@ -20,5 +30,5 @@
 .phone-screen{overflow:hidden;border-radius:1.55rem;background:#07120c;aspect-ratio:860/1800}
 .phone-screen img{display:block;width:100%;height:100%;object-fit:cover}
 .phone-shot figcaption{width:min(100%,18rem);text-align:center}
-@media(max-width:800px){.hero{padding-block:5rem 4rem}.showcase-grid{grid-template-columns:1fr}.screen-deck-figure{grid-row:1;padding-top:1rem}}
-@media(max-width:520px){.hero{padding-block:3.6rem 3rem}.screen-deck-figure{padding-top:.25rem}.screen-card-label{top:.4rem;left:.45rem;padding:.32rem .45rem;font-size:.6rem}.phone-frame{width:min(100%,16rem);border-radius:1.9rem}.phone-screen{border-radius:1.35rem}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:1.5rem;padding-block:4.5rem 3.5rem}.hero-art{min-height:0;max-height:16rem;overflow:hidden}.hero-art svg{width:min(68%,22rem);max-height:15rem}.showcase-grid{grid-template-columns:1fr}.screen-deck-figure{grid-row:1;padding-top:1rem}}
+@media(max-width:520px){.hero{padding-block:3.6rem 3rem}.hero-art{max-height:11rem}.hero-art svg{width:min(62%,17rem);max-height:10.5rem}.screen-deck-figure{padding-top:.25rem}.phone-frame{width:min(100%,16rem);border-radius:1.9rem}.phone-screen{border-radius:1.35rem}}
