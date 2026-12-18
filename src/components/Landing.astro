@@ -20,20 +20,16 @@ const screens = [
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-line-art" data-hero-art aria-hidden="true">
+      <span class="hero-line-art__dim"></span>
+      <span class="hero-line-art__glow"></span>
+    </div>
     <div class="hero-copy">
       <p class="eyebrow"><span class="live-dot"></span>{c.eyebrow}</p>
       <h1 id="hero-title">{c.title}</h1>
       <p class="hero-intro">{c.intro}</p>
     </div>
     <div class="hero-art">
-      <svg viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <path class="mosque-building" d="M112 340V210H174C186 151 221 120 260 110C299 120 334 151 346 210H408V340H112Z"/>
-        <path class="mosque-minaret" d="M55 340V145L78 112L101 145V340H55ZM419 340V145L442 112L465 145V340H419Z"/>
-        <path class="mosque-door" d="M230 340V295C230 272 244 256 260 256C276 256 290 272 290 295V340H230Z"/>
-        <path class="mosque-window" d="M143 258V247C143 233 153 223 166 223C179 223 189 233 189 247V258H143ZM331 258V247C331 233 341 223 354 223C367 223 377 233 377 247V258H331Z"/>
-        <path class="mosque-base-line" d="M34 340H486M55 153H101M419 153H465"/>
-        <path class="mosque-crescent" d="M268 43C246 47 236 70 245 89C252 105 270 111 285 103C266 103 254 90 254 75C254 61 260 50 268 43Z"/>
-      </svg>
       <div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div>
     </div>
   </section>
@@ -66,6 +62,23 @@ const screens = [
 
 <script>
 import { gsap } from 'gsap';
+
+const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
+if (heroArt) {
+  const spotlight = { x: 50, y: 68 };
+  const updateSpotlight = () => {
+    heroArt.style.setProperty('--spot-x', `${spotlight.x}%`);
+    heroArt.style.setProperty('--spot-y', `${spotlight.y}%`);
+  };
+  const moveSpotX = gsap.quickTo(spotlight, 'x', { duration: 0.38, ease: 'power2.out', onUpdate: updateSpotlight });
+  const moveSpotY = gsap.quickTo(spotlight, 'y', { duration: 0.38, ease: 'power2.out', onUpdate: updateSpotlight });
+  heroArt.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = heroArt.getBoundingClientRect();
+    moveSpotX(((event.clientX - bounds.left) / bounds.width) * 100);
+    moveSpotY(((event.clientY - bounds.top) / bounds.height) * 100);
+  });
+}
 
 const stack = document.querySelector<HTMLElement>('[data-screen-stack]');
 if (stack) {
