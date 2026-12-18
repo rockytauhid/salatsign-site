@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: rocky-salatsign-site:local
+    image: salatsign-site:local
     restart: unless-stopped
     networks:
       proxy-net:
