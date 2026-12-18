@@ -164,6 +164,7 @@ if (stack) {
   const count = cards.length;
   let order: string[] = cards.map((card) => card.dataset.key ?? '');
   let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flight: ReturnType<typeof gsap.timeline> | null = null;
 
   const stepSize = () => Math.round(Math.min(28, Math.max(19, deck.getBoundingClientRect().width * 0.045)));
   const yFor = (key: string) => (count - 1 - order.indexOf(key)) * stepSize();
@@ -176,10 +177,13 @@ if (stack) {
       const targetY = yFor(key);
       card.style.zIndex = String(count - order.indexOf(key));
       card.setAttribute('aria-pressed', String(isSelected));
-      if (animate && !reducedMotion) {
-        gsap.to(card, { y: targetY, scale: 1, duration: 0.62, ease: 'power3.inOut', overwrite: 'auto', delay: key === selectedKey ? 0 : 0.045 * Math.abs(order.indexOf(key) - 1) });
+      const isFlying = key === selectedKey && card.classList.contains('is-flying');
+      if (isFlying) {
+        // The flight timeline owns this card's transform until it lands.
+      } else if (animate && !reducedMotion) {
+        gsap.to(card, { y: targetY, scale: 1, rotation: 0, duration: 0.62, ease: 'power3.inOut', overwrite: 'auto', delay: key === selectedKey ? 0 : 0.045 * Math.abs(order.indexOf(key) - 1) });
       } else {
-        gsap.set(card, { y: targetY, scale: 1 });
+        gsap.set(card, { y: targetY, scale: 1, rotation: 0 });
       }
     });
     selectors.forEach((selector) => selector.setAttribute('aria-pressed', String(selector.dataset.screen === order[0])));
@@ -187,13 +191,33 @@ if (stack) {
 
   function activate(key: string | undefined) {
     if (!key || key === order[0]) return;
+    const card = cards.find((c) => c.dataset.key === key);
     order = [key, ...order.filter((item) => item !== key)];
+    flight?.kill();
+    flight = null;
+    cards.forEach((c) => c.classList.remove('is-flying'));
+    if (card && !reducedMotion) {
+      const startY = Number(gsap.getProperty(card, 'y'));
+      const lift = Math.min(card.offsetHeight * 0.75, 260);
+      card.classList.add('is-flying');
+      flight = gsap.timeline({
+        onComplete: () => {
+          card.classList.remove('is-flying');
+          flight = null;
+        },
+      })
+        .to(card, { y: startY - lift, scale: 1.03, rotation: -1.2, duration: 0.38, ease: 'power2.out', overwrite: 'auto' })
+        .to(card, { y: 0, scale: 1, rotation: 0, duration: 0.62, ease: 'power3.inOut' });
+    }
     arrange(true, key);
   }
 
   const motion = gsap.matchMedia();
   motion.add('(prefers-reduced-motion: reduce)', () => {
     reducedMotion = true;
+    flight?.kill();
+    flight = null;
+    cards.forEach((c) => c.classList.remove('is-flying'));
     gsap.killTweensOf(cards);
     arrange(false);
     return () => { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
@@ -203,13 +227,13 @@ if (stack) {
   cards.forEach((card) => {
     const lift = () => {
       const key = card.dataset.key ?? '';
-      if (reducedMotion || key === order[0]) return;
+      if (reducedMotion || key === order[0] || card.classList.contains('is-flying')) return;
       gsap.to(card, { y: yFor(key) - 20, duration: 0.24, ease: 'power2.out', overwrite: 'auto' });
     };
     const settle = () => {
       const key = card.dataset.key ?? '';
       card.style.zIndex = String(count - order.indexOf(key));
-      if (reducedMotion) return;
+      if (reducedMotion || card.classList.contains('is-flying')) return;
       gsap.to(card, { y: yFor(key), duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
     };
     card.addEventListener('pointerenter', lift);
