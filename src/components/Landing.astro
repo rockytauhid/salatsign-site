@@ -20,7 +20,7 @@ const screens = [
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-line-art" data-hero-art aria-hidden="true">
+    <div class="hero-line-art" data-hero-art aria-hidden="true" style="--spot-radius:27rem">
       <span class="hero-line-art__dim"></span>
       <span class="hero-line-art__glow"></span>
     </div>
@@ -66,13 +66,32 @@ import { gsap } from 'gsap';
 const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
 if (heroArt) {
   const spotlightButton = document.querySelector<HTMLElement>('.hero-actions .store-button');
+  const FULL_SPOT_RADIUS = 27;
+  const spotRadius = { value: FULL_SPOT_RADIUS };
+  const updateSpotRadius = () => heroArt.style.setProperty('--spot-radius', `${spotRadius.value}rem`);
   const getButtonSpot = () => {
     const artBounds = heroArt.getBoundingClientRect();
     const buttonBounds = spotlightButton?.getBoundingClientRect();
+    // Rest a little above the button so the moon/sun stays covered by the spotlight.
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     return buttonBounds ? {
       x: ((buttonBounds.left + buttonBounds.width / 2 - artBounds.left) / artBounds.width) * 100,
-      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top) / artBounds.height) * 100,
+      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top - 10 * rem) / artBounds.height) * 100,
     } : { x: 78, y: 68 };
+  };
+  const getArtSpot = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    const artCentre = light ? { x: 0.6864, y: 0.2953 } : { x: 0.6839, y: 0.2797 };
+    const bounds = heroArt.getBoundingClientRect();
+    const scale = 900 / 1280;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const artOffset = Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem);
+    const bgLeft = (bounds.width - 2986 * scale) / 2;
+    const bgTop = bounds.height + artOffset - 900;
+    return {
+      x: ((bgLeft + artCentre.x * 2986 * scale) / bounds.width) * 100,
+      y: ((bgTop + artCentre.y * 1280 * scale) / bounds.height) * 100,
+    };
   };
   const spotlight = getButtonSpot();
   const updateSpotlight = () => {
@@ -86,13 +105,55 @@ if (heroArt) {
     moveSpotX(point.x);
     moveSpotY(point.y);
   };
-  window.addEventListener('resize', pointAtButton, { passive: true });
+  let intro: ReturnType<typeof gsap.timeline> | null = null;
+  const finishIntro = () => {
+    intro?.kill();
+    intro = null;
+    spotRadius.value = FULL_SPOT_RADIUS;
+    updateSpotRadius();
+  };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 800px)').matches) {
+    updateSpotRadius();
+    updateSpotlight();
+  } else {
+    const artSpot = getArtSpot();
+    spotlight.x = artSpot.x;
+    spotlight.y = artSpot.y;
+    updateSpotlight();
+    spotRadius.value = 0;
+    updateSpotRadius();
+    intro = gsap.timeline({ onComplete: () => { intro = null; } })
+      .to(spotRadius, { value: FULL_SPOT_RADIUS, duration: 1.7, ease: 'power2.out', onUpdate: updateSpotRadius }, 0.35)
+      .to(spotlight, { ...getButtonSpot(), duration: 1.4, ease: 'power2.inOut', onUpdate: updateSpotlight }, 1.6);
+  }
+  window.addEventListener('resize', () => {
+    if (intro) finishIntro();
+    pointAtButton();
+  }, { passive: true });
   heroArt.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
+    if (intro) finishIntro();
     const bounds = heroArt.getBoundingClientRect();
     moveSpotX(((event.clientX - bounds.left) / bounds.width) * 100);
     moveSpotY(((event.clientY - bounds.top) / bounds.height) * 100);
   });
+}
+
+const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.section-heading, .section-intro, .feature-row, .quiet-grid > div:first-child, .admin-copy, .faq-grid > div:first-child, .closing'));
+if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.dataset.reveal = 'ready';
+  revealTargets.forEach((target) => target.classList.add('reveal-left'));
+  document.querySelectorAll<HTMLElement>('.feature-row').forEach((row, i) => {
+    row.style.transitionDelay = `${Math.min(i, 5) * 90}ms`;
+  });
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  revealTargets.forEach((target) => revealObserver.observe(target));
 }
 
 const stack = document.querySelector<HTMLElement>('[data-screen-stack]');
