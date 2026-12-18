@@ -13,7 +13,7 @@ npm run dev
 
 Run `npm run check` and `npm run build` before deployment. Routes are `/`, `/id/`, `/privacy/`, `/id/privacy/`, `/support/`, and `/id/support/`.
 
-Set `SITE_URL` to the final HTTPS origin during the build to emit canonical, alternate-language and Open Graph URLs. It is intentionally unset until the public domain is chosen.
+The canonical, alternate-language and Open Graph URLs default to `https://salatsign.rockytauhid.dev`. Set `SITE_URL` at build time only if deploying to a different HTTPS origin.
 
 ## Run with Docker
 
