@@ -20,7 +20,7 @@ const screens = [
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-line-art" data-hero-art aria-hidden="true" style="--spot-radius:27rem">
+    <div class="hero-line-art" data-hero-art aria-hidden="true" style="--spot-radius:23rem">
       <span class="hero-line-art__dim"></span>
       <span class="hero-line-art__glow"></span>
     </div>
@@ -53,11 +53,11 @@ const screens = [
   </section>
   <section class="features section-pad wrap" aria-labelledby="features-title"><div class="section-intro"><p class="eyebrow">02 / {c.sections[0]}</p><h2 id="features-title">{c.sections[2]}</h2><p>{c.featureIntro}</p></div><div class="feature-list">{c.features.map((f, i) => <article class="feature-row"><span class="feature-index">0{i + 1}</span><div><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="feature-arrow" aria-hidden="true">↗</span></article>)}</div></section>
   <section class="quiet-band section-pad"><div class="wrap quiet-grid"><div><p class="eyebrow">03 / {c.sections[3]}</p><h2>{c.sections[3]}</h2><p>{lang === 'id' ? 'Tampilan meredup dan menjadi tenang selama waktu salat agar perhatian tetap terjaga.' : 'The display settles into a near-black screen during prayer, keeping the room calm and attention where it belongs.'}</p></div><div class="quiet-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">✳</span><span class="orbit-label">SILENT<br/>BY DESIGN</span></div></div></section>
-  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol><p class="open-source">{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><img data-phone-controller src="/images/salatsign/dark/controller.png" alt={lang === 'id' ? 'Pengendali SalatSign melalui browser ponsel' : 'SalatSign phone controller in a mobile browser'} width="860" height="1800" loading="lazy"/></div></div><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
+  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><img data-phone-controller src="/images/salatsign/dark/controller.png" alt={lang === 'id' ? 'Pengendali SalatSign melalui browser ponsel' : 'SalatSign phone controller in a mobile browser'} width="860" height="1800" loading="lazy"/></div></div><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
   <section class="faq section-pad"><div class="wrap faq-grid"><div><p class="eyebrow">05 / {c.sections[4]}</p><h2>{c.faqTitle}</h2><p>{lang === 'id' ? 'Hal-hal yang sebaiknya diketahui sebelum digunakan.' : 'A few helpful details before you get started.'}</p></div><div class="faq-list">{c.faqs.map((faq) => <details><summary>{faq[0]}<span aria-hidden="true">＋</span></summary><p>{faq[1]}</p></details>)}</div></div></section>
   <section class="closing wrap"><p class="eyebrow">SALATSIGN · {lang === 'id' ? 'UNTUK MASJID' : 'FOR YOUR MOSQUE'}</p><h2>{c.closing}</h2><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a></section>
 </main>
-<footer class="site-footer"><div class="wrap footer-main"><a class="wordmark" href={home}><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><p>{c.footerNote}</p><nav aria-label={lang === 'id' ? 'Tautan footer' : 'Footer links'}><a href={privacy}>{c.privacy}</a><a href={support}>{c.support}</a><a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></nav></div><div class="wrap footer-credits"><span>© {new Date().getFullYear()} Rocky Tauhid</span><span>{lang === 'id' ? 'Kredit' : 'Credits'}: Tanzil · Saheeh International · Kementerian Agama RI · Amiri</span><span>GPL-3.0-or-later</span></div></footer>
+<footer class="site-footer"><div class="wrap footer-main"><a class="wordmark" href={home}><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><p>{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p><nav aria-label={lang === 'id' ? 'Tautan footer' : 'Footer links'}><a href={privacy}>{c.privacy}</a><a href={support}>{c.support}</a></nav></div><div class="wrap footer-credits"><span>© {new Date().getFullYear()} Rocky Tauhid</span><span>{lang === 'id' ? 'Kredit' : 'Credits'}: Tanzil · Saheeh International · Kementerian Agama RI · Amiri</span><span><a href="mailto:salatsign@rockytauhid.dev">salatsign@rockytauhid.dev</a></span></div></footer>
 </SiteLayout>
 
 <script>
@@ -66,7 +66,7 @@ import { gsap } from 'gsap';
 const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
 if (heroArt) {
   const spotlightButton = document.querySelector<HTMLElement>('.hero-actions .store-button');
-  const FULL_SPOT_RADIUS = 27;
+  const FULL_SPOT_RADIUS = 23;
   const spotRadius = { value: FULL_SPOT_RADIUS };
   const updateSpotRadius = () => heroArt.style.setProperty('--spot-radius', `${spotRadius.value}rem`);
   const getButtonSpot = () => {
@@ -76,7 +76,7 @@ if (heroArt) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     return buttonBounds ? {
       x: ((buttonBounds.left + buttonBounds.width / 2 - artBounds.left) / artBounds.width) * 100,
-      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top - 10 * rem) / artBounds.height) * 100,
+      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top - 13 * rem) / artBounds.height) * 100,
     } : { x: 78, y: 68 };
   };
   const getArtSpot = () => {
@@ -177,7 +177,7 @@ if (stack) {
       const targetY = yFor(key);
       card.style.zIndex = String(count - order.indexOf(key));
       card.setAttribute('aria-pressed', String(isSelected));
-      const isFlying = key === selectedKey && card.classList.contains('is-flying');
+      const isFlying = card.classList.contains('is-flying');
       if (isFlying) {
         // The flight timeline owns this card's transform until it lands.
       } else if (animate && !reducedMotion) {
@@ -199,15 +199,17 @@ if (stack) {
     if (card && !reducedMotion) {
       const startY = Number(gsap.getProperty(card, 'y'));
       const lift = Math.min(card.offsetHeight * 0.75, 260);
+      const landY = yFor(key);
       card.classList.add('is-flying');
+      gsap.killTweensOf(card);
       flight = gsap.timeline({
         onComplete: () => {
           card.classList.remove('is-flying');
           flight = null;
         },
       })
-        .to(card, { y: startY - lift, scale: 1.03, rotation: -1.2, duration: 0.38, ease: 'power2.out', overwrite: 'auto' })
-        .to(card, { y: 0, scale: 1, rotation: 0, duration: 0.62, ease: 'power3.inOut' });
+        .to(card, { y: startY - lift, scale: 1.03, rotation: -1.2, duration: 0.38, ease: 'power2.out' })
+        .to(card, { y: landY, scale: 1, rotation: 0, duration: 0.62, ease: 'power3.inOut' });
     }
     arrange(true, key);
   }
