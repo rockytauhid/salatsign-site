@@ -67,6 +67,9 @@ const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
 if (heroArt) {
   const spotlightButton = document.querySelector<HTMLElement>('.hero-actions .store-button');
   const FULL_SPOT_RADIUS = 23;
+  const SMALL_SPOT_RADIUS = 12;
+  const stackedQuery = window.matchMedia('(max-width: 800px)');
+  const restingRadius = () => (stackedQuery.matches ? SMALL_SPOT_RADIUS : FULL_SPOT_RADIUS);
   const spotRadius = { value: FULL_SPOT_RADIUS };
   const updateSpotRadius = () => heroArt.style.setProperty('--spot-radius', `${spotRadius.value}rem`);
   const getButtonSpot = () => {
@@ -85,8 +88,10 @@ if (heroArt) {
     const bounds = heroArt.getBoundingClientRect();
     const scale = 900 / 1280;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const artOffset = Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem);
-    const bgLeft = (bounds.width - 2986 * scale) / 2;
+    // On small screens the artwork is shifted (see interaction.css) so the
+    // moon/sun lands in the top-right corner; mirror that geometry here.
+    const artOffset = stackedQuery.matches ? 10.5 * rem : Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem);
+    const bgLeft = stackedQuery.matches ? (bounds.width - 2986 * scale) * 0.65 : (bounds.width - 2986 * scale) / 2;
     const bgTop = bounds.height + artOffset - 900;
     return {
       x: ((bgLeft + artCentre.x * 2986 * scale) / bounds.width) * 100,
@@ -109,12 +114,21 @@ if (heroArt) {
   const finishIntro = () => {
     intro?.kill();
     intro = null;
-    spotRadius.value = FULL_SPOT_RADIUS;
+    spotRadius.value = restingRadius();
     updateSpotRadius();
   };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 800px)').matches) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (stackedQuery.matches) Object.assign(spotlight, getArtSpot());
+    spotRadius.value = restingRadius();
     updateSpotRadius();
     updateSpotlight();
+  } else if (stackedQuery.matches) {
+    Object.assign(spotlight, getArtSpot());
+    updateSpotlight();
+    spotRadius.value = 0;
+    updateSpotRadius();
+    intro = gsap.timeline({ onComplete: () => { intro = null; } })
+      .to(spotRadius, { value: SMALL_SPOT_RADIUS, duration: 1.4, ease: 'power2.out', onUpdate: updateSpotRadius }, 0.3);
   } else {
     const artSpot = getArtSpot();
     spotlight.x = artSpot.x;
@@ -128,10 +142,17 @@ if (heroArt) {
   }
   window.addEventListener('resize', () => {
     if (intro) finishIntro();
-    pointAtButton();
+    if (stackedQuery.matches) {
+      const point = getArtSpot();
+      moveSpotX(point.x);
+      moveSpotY(point.y);
+    } else {
+      pointAtButton();
+    }
   }, { passive: true });
   heroArt.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
+    if (stackedQuery.matches) return;
     if (intro) finishIntro();
     const bounds = heroArt.getBoundingClientRect();
     moveSpotX(((event.clientX - bounds.left) / bounds.width) * 100);
