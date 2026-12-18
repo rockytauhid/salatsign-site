@@ -24,19 +24,17 @@ const screens = [
       <p class="eyebrow"><span class="live-dot"></span>{c.eyebrow}</p>
       <h1 id="hero-title">{c.title}</h1>
       <p class="hero-intro">{c.intro}</p>
-      <div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 410" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="mosque-ground" d="M34 360H486"/>
-        <path class="mosque-building" d="M123 360V239H397V360H123Z"/>
-        <path class="mosque-dome" d="M166 239C176 170 217 133 260 121C303 133 344 170 354 239H166Z"/>
-        <path class="mosque-minaret" d="M69 360V150L87 119L105 150V360H69ZM415 360V150L433 119L451 150V360H415Z"/>
-        <path class="mosque-minaret-cap" d="M69 164H105M415 164H451M260 121V94"/>
-        <path class="mosque-arch" d="M223 360V307C223 282 239 265 260 265C281 265 297 282 297 307V360"/>
-        <path class="mosque-window" d="M151 281V269C151 255 161 245 174 245C187 245 197 255 197 269V281M323 281V269C323 255 333 245 346 245C359 245 369 255 369 269V281"/>
-        <path class="mosque-crescent" d="M269 45C247 48 235 71 244 91C251 106 270 112 285 104C265 105 253 91 254 75C255 62 261 52 269 45Z"/>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path class="mosque-building" d="M112 340V210H174C186 151 221 120 260 110C299 120 334 151 346 210H408V340H112Z"/>
+        <path class="mosque-minaret" d="M55 340V145L78 112L101 145V340H55ZM419 340V145L442 112L465 145V340H419Z"/>
+        <path class="mosque-door" d="M230 340V295C230 272 244 256 260 256C276 256 290 272 290 295V340H230Z"/>
+        <path class="mosque-window" d="M143 258V247C143 233 153 223 166 223C179 223 189 233 189 247V258H143ZM331 258V247C331 233 341 223 354 223C367 223 377 233 377 247V258H331Z"/>
+        <path class="mosque-base-line" d="M34 340H486M55 153H101M419 153H465"/>
+        <path class="mosque-crescent" d="M268 43C246 47 236 70 245 89C252 105 270 111 285 103C266 103 254 90 254 75C254 61 260 50 268 43Z"/>
       </svg>
+      <div class="hero-actions"><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a><span class="platform-note">Android TV · Android 8+</span></div>
     </div>
   </section>
   <section class="showcase section-pad" aria-labelledby="showcase-title">
@@ -46,14 +44,13 @@ const screens = [
         <h2 id="showcase-title">{c.featuresTitle}</h2>
         <p>{c.featureIntro}</p>
         <div class="screen-list" role="group" aria-label={lang === 'id' ? 'Pilih tampilan layar' : 'Choose a screen'}>
-          {screens.map((screen, i) => <button type="button" data-screen={screen.key} data-caption={screen.label} aria-pressed={i === 0 ? 'true' : 'false'}><span class="screen-list-index">{String(i + 1).padStart(2, '0')}</span><span>{screen.label}</span><b aria-hidden="true">↗</b></button>)}
+          {screens.map((screen, i) => <button type="button" data-screen={screen.key} aria-pressed={i === 0 ? 'true' : 'false'}><span class="screen-list-index">{String(i + 1).padStart(2, '0')}</span><span>{screen.label}</span><b aria-hidden="true">↗</b></button>)}
         </div>
-        <p class="screen-caption" data-screen-caption>{screens[0].label}</p>
         <noscript><p>{lang === 'id' ? 'JavaScript diperlukan untuk mengganti pratinjau layar.' : 'JavaScript is needed to change the selected screen.'}</p></noscript>
       </div>
       <figure class="screen-deck-figure">
         <div class="screen-stack" data-screen-stack style={`--stack-count:${screens.length}`} role="group" aria-label={lang === 'id' ? 'Pratinjau layar SalatSign. Pilih kartu untuk menampilkannya di depan.' : 'SalatSign screen previews. Select a card to bring it to the front.'}>
-          {screens.map((screen, i) => <button type="button" class="screen-card" data-screen-card data-key={screen.key} data-caption={screen.label} style={`--stack-fallback-y:${(screens.length - i - 1) * 24}px;z-index:${screens.length - i}`} aria-label={`${String(i + 1).padStart(2, '0')}. ${screen.label}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src={`/images/salatsign/dark/${screen.key}.png`} alt="" width="1920" height="1080" loading="lazy"/></button>)}
+          {screens.map((screen, i) => <button type="button" class="screen-card" data-screen-card data-key={screen.key} style={`--stack-fallback-y:${(screens.length - i - 1) * 24}px;z-index:${screens.length - i}`} aria-label={`${String(i + 1).padStart(2, '0')}. ${screen.label}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src={`/images/salatsign/dark/${screen.key}.png`} alt="" width="1920" height="1080" loading="lazy"/></button>)}
         </div>
       </figure>
     </div>
@@ -97,8 +94,6 @@ if (stack) {
       }
     });
     selectors.forEach((selector) => selector.setAttribute('aria-pressed', String(selector.dataset.screen === order[0])));
-    const caption = cards.find((card) => card.dataset.key === order[0])?.dataset.caption ?? '';
-    document.querySelectorAll<HTMLElement>('[data-screen-caption], [data-screen-caption-figure]').forEach((node) => { node.textContent = caption; });
   }
 
   function activate(key: string | undefined) {
@@ -120,7 +115,7 @@ if (stack) {
     const lift = () => {
       const key = card.dataset.key ?? '';
       if (reducedMotion || key === order[0]) return;
-      gsap.to(card, { y: yFor(key) - 9, duration: 0.2, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(card, { y: yFor(key) - 20, duration: 0.24, ease: 'power2.out', overwrite: 'auto' });
     };
     const settle = () => {
       const key = card.dataset.key ?? '';
