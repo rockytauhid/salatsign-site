@@ -1,0 +1,11 @@
+---
+import '@fontsource/readex-pro/400.css';
+import '@fontsource/readex-pro/500.css';
+import '@fontsource/readex-pro/600.css';
+import '../styles/global.css';
+const { lang = 'en-AU', title = 'SalatSign — Mosque TV signage', description = 'A calm, clear and silent prayer-time display for your mosque.', path = '/', alternate = '/id/' } = Astro.props;
+const base = Astro.site?.toString().replace(/\/$/, '');
+---
+<!doctype html><html lang={lang} data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark light"/><meta name="theme-color" content="#08140e"/><title>{title}</title><meta name="description" content={description}/>{base && <><link rel="canonical" href={`${base}${path}`}/><link rel="alternate" hreflang="en-AU" href={`${base}${path.startsWith('/id') ? path.replace('/id/', '/') : path}`}/><link rel="alternate" hreflang="id" href={`${base}${alternate}`}/><link rel="alternate" hreflang="x-default" href={`${base}/`}/><meta property="og:url" content={`${base}${path}`}/><meta property="og:image" content={`${base}/images/salatsign/dark/schedule.png`}/></>}<meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="/favicon.svg"/>
+<script is:inline src="/theme-init.js"></script></head><body><slot/>
+<script is:inline src="/site.js"></script></body></html>

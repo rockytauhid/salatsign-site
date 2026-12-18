@@ -1,0 +1,30 @@
+# SalatSign website
+
+Static English and Indonesian marketing site for the SalatSign Android TV app. Built with Astro, TypeScript and self-hosted Readex Pro fonts. No analytics, tracking cookies, third-party runtime scripts or client-side framework.
+
+## Develop
+
+Requires Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run check` and `npm run build` before deployment. Routes are `/`, `/id/`, `/privacy/`, `/id/privacy/`, `/support/`, and `/id/support/`.
+
+Set `SITE_URL` to the final HTTPS origin during the build to emit canonical, alternate-language and Open Graph URLs. It is intentionally unset until the public domain is chosen.
+
+## Run with Docker
+
+```sh
+docker compose up --build -d
+```
+
+The site is served on port 8080. Configure HTTPS and the public domain in the reverse proxy. The container does not request or manage certificates.
+
+## Product content and screenshots
+
+Copy is maintained in `src/content.ts`. Product screenshots under `public/images/salatsign/` come from the SalatSign Android repository and are included here so this repository can build and deploy independently. The donation QR text screen is intentionally not used. Review localized Indonesian wording before publication.
+
+The Google Play link remains disabled until a listing is available. Support: `salatsign@rockytauhid.dev`. Source: [rockytauhid/salat-sign-schedule](https://github.com/rockytauhid/salat-sign-schedule). App license: GPL-3.0-or-later.
