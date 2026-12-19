@@ -1,4 +1,4 @@
-﻿const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
 const panes = {
   silent: document.getElementById('pane-silent'),
   slides: document.getElementById('pane-slides'),
