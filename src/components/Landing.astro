@@ -80,7 +80,7 @@ if (heroArt) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     return buttonBounds ? {
       x: ((buttonBounds.left + buttonBounds.width / 2 - artBounds.left) / artBounds.width) * 100,
-      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top - 13 * rem) / artBounds.height) * 100,
+      y: ((buttonBounds.top + buttonBounds.height / 2 - artBounds.top - 14 * rem) / artBounds.height) * 100,
     } : { x: 78, y: 68 };
   };
   const getArtSpot = () => {
@@ -91,7 +91,7 @@ if (heroArt) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     // On small screens the artwork is shifted (see interaction.css) so the
     // moon/sun lands in the top-right corner; mirror that geometry here.
-    const artOffset = stackedQuery.matches ? 10.5 * rem + 10 : Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem) + 10;
+    const artOffset = stackedQuery.matches ? 10.5 * rem + 22 : Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem) + 22;
     const bgLeft = stackedQuery.matches ? (bounds.width - 2986 * scale) * 0.65 : (bounds.width - 2986 * scale) / 2;
     const bgTop = bounds.height + artOffset - 900;
     return {
