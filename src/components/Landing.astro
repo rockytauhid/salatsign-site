@@ -172,6 +172,9 @@ if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMed
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-revealed');
+      if ((entry.target as HTMLElement).classList.contains('admin-copy')) {
+        document.querySelector<HTMLIFrameElement>('[data-phone-controller]')?.contentWindow?.postMessage({ type: 'play-demo' }, '*');
+      }
       revealObserver.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
@@ -304,18 +307,7 @@ if (stack) {
   }, { threshold: 0.3 });
   stackIntroObserver.observe(deck);
 
-  // When the phone controller section comes into view, play demo: Notice tab scrolls bottom -> top.
-  // Triggered with the admin text reveal (same section) so they start together.
-  if (phoneDemo) {
-    const adminCopy = document.querySelector<HTMLElement>('.admin-copy');
-    const playPhoneDemo = () => {
-      phoneDemo.contentWindow?.postMessage({ type: 'play-demo' }, '*');
-    };
-    const phoneDemoObserver = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { playPhoneDemo(); phoneDemoObserver.disconnect(); }
-    }, { threshold: 0.2 });
-    if (adminCopy) phoneDemoObserver.observe(adminCopy); else phoneDemoObserver.observe(phoneDemo);
-  }
+
 }
 </script>
 
