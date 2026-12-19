@@ -53,7 +53,7 @@ const screens = [
     </div>
   </section>
   <section class="features section-pad wrap" aria-labelledby="features-title"><div class="section-intro"><p class="eyebrow">02 / {c.sections[0]}</p><h2 id="features-title">{c.sections[2]}</h2><p>{c.featureIntro}</p></div><div class="feature-list">{c.features.map((f, i) => <article class="feature-row"><span class="feature-index">0{i + 1}</span><div><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="feature-arrow" aria-hidden="true">↗</span></article>)}</div></section>
-  <section class="quiet-band section-pad"><div class="wrap quiet-grid"><div><p class="eyebrow">03 / {c.sections[3]}</p><h2>{c.sections[3]}</h2><p>{lang === 'id' ? 'Tampilan meredup dan menjadi tenang selama waktu salat agar perhatian tetap terjaga.' : 'The display settles into a near-black screen during prayer, keeping the room calm and attention where it belongs.'}</p></div><div class="quiet-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">✳</span><span class="orbit-label">SILENT<br/>BY DESIGN</span></div></div></section>
+  <section class="quiet-band section-pad"><div class="wrap quiet-grid"><div class="quiet-copy"><p class="eyebrow">03 / {c.sections[3]}</p><h2>{c.sections[3]}</h2><p>{lang === 'id' ? 'Tampilan meredup dan menjadi tenang selama waktu salat agar perhatian tetap terjaga.' : 'The display settles into a near-black screen during prayer, keeping the room calm and attention where it belongs.'}</p></div><div class="quiet-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">✳</span><span class="orbit-label">SILENT<br/>BY DESIGN</span></div></div></section>
   <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><iframe data-phone-controller class="phone-demo" src="/controller-demo/index.html" title={lang === 'id' ? 'Pratinjau pengendali SalatSign di ponsel' : 'SalatSign phone controller preview'} loading="lazy" tabindex="0"></iframe></div></div><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
   <section class="faq section-pad"><div class="wrap faq-grid"><div><p class="eyebrow">05 / {c.sections[4]}</p><h2>{c.faqTitle}</h2><p>{lang === 'id' ? 'Hal-hal yang sebaiknya diketahui sebelum digunakan.' : 'A few helpful details before you get started.'}</p></div><div class="faq-list">{c.faqs.map((faq) => <details><summary>{faq[0]}<span aria-hidden="true">＋</span></summary><p>{faq[1]}</p></details>)}</div></div></section>
   <section class="closing wrap"><p class="eyebrow">SALATSIGN · {lang === 'id' ? 'UNTUK MASJID' : 'FOR YOUR MOSQUE'}</p><h2>{c.closing}</h2><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a></section>
@@ -161,7 +161,7 @@ if (heroArt) {
   });
 }
 
-const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.section-heading, .section-intro, .feature-row, .quiet-grid > div:first-child, .admin-copy, .faq-grid > div:first-child, .closing'));
+const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.section-heading, .section-intro, .feature-row, .quiet-copy, .admin-copy, .faq-grid > div:first-child, .closing'));
 if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.dataset.reveal = 'ready';
   revealTargets.forEach((target) => target.classList.add('reveal-left'));
@@ -177,6 +177,9 @@ if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMed
         const play = () => phoneDemo?.contentWindow?.postMessage({ type: 'play-demo' }, '*');
         if (phoneDemo?.contentDocument?.readyState === 'complete') play();
         else phoneDemo?.addEventListener('load', play, { once: true });
+      }
+      if ((entry.target as HTMLElement).classList.contains('quiet-copy')) {
+        document.querySelector('.quiet-orbit')?.classList.add('is-settled');
       }
       revealObserver.unobserve(entry.target);
     });
