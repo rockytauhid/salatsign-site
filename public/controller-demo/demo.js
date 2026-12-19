@@ -1,4 +1,4 @@
-﻿const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
 const panes = {
   silent: document.getElementById('pane-silent'),
   slides: document.getElementById('pane-slides'),
@@ -26,7 +26,7 @@ function open(name){
 }
 tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab); if (scroller) scroller.scrollTop = 0; }));
 
-// Autoplay demo: Notice tab, scroll from bottom to top.
+// Autoplay demo: Slides tab, start at bottom then scroll up to top. No other movement.
 let demoPlayed = false;
 function smoothScrollTo(el, to, duration){
   return new Promise(resolve => {
@@ -48,7 +48,7 @@ function smoothScrollTo(el, to, duration){
 async function playDemo(){
   if (demoPlayed || !scroller) return;
   demoPlayed = true;
-  open('silent');
+  open('slides');
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bottom = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
   if (reduce || bottom < 2) { scroller.scrollTop = 0; return; }
