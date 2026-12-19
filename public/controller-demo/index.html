@@ -27,11 +27,11 @@
 
   <div id="app">
     <nav class="tabs bottom-nav" aria-label="Main navigation">
-      <button type="button" class="tab active" id="tab-silent" aria-current="page" data-tab="silent">
+      <button type="button" class="tab" id="tab-silent" data-tab="silent">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <span>Notice</span>
       </button>
-      <button type="button" class="tab" id="tab-slides" data-tab="slides">
+      <button type="button" class="tab active" id="tab-slides" aria-current="page" data-tab="slides">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
         <span>Slides</span>
       </button>
@@ -50,7 +50,7 @@
     </nav>
 
     <!-- TAB: NOTICE (live) -->
-    <div id="pane-silent">
+    <div id="pane-silent" class="hidden">
       <div class="live-banner">
         <div class="live-top">
           <div>
@@ -99,7 +99,7 @@
     </div>
 
     <!-- TAB: SLIDES -->
-    <div id="pane-slides" class="hidden">
+    <div id="pane-slides">
       <div class="sec-head">
         <h2>Slides &amp; rotation</h2>
         <span class="pill idle">3 / 6 active</span>

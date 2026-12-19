@@ -50,11 +50,12 @@ async function playDemo(){
   demoPlayed = true;
   open('slides');
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // wait a frame so pane layout is settled (important on refresh when already in view)
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const bottom = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
   if (reduce || bottom < 2) { scroller.scrollTop = 0; return; }
   scroller.scrollTop = bottom;
-  // slight delay so layout/iframe paint settles, then scroll up
-  await new Promise(r => setTimeout(r, 80));
+  await new Promise(r => setTimeout(r, 120));
   await smoothScrollTo(scroller, 0, 1800);
 }
 

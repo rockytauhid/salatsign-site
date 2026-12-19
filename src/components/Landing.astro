@@ -173,7 +173,10 @@ if (revealTargets.length && 'IntersectionObserver' in window && !window.matchMed
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-revealed');
       if ((entry.target as HTMLElement).classList.contains('admin-copy')) {
-        document.querySelector<HTMLIFrameElement>('[data-phone-controller]')?.contentWindow?.postMessage({ type: 'play-demo' }, '*');
+        const phoneDemo = document.querySelector<HTMLIFrameElement>('[data-phone-controller]');
+        const play = () => phoneDemo?.contentWindow?.postMessage({ type: 'play-demo' }, '*');
+        if (phoneDemo?.contentDocument?.readyState === 'complete') play();
+        else phoneDemo?.addEventListener('load', play, { once: true });
       }
       revealObserver.unobserve(entry.target);
     });
