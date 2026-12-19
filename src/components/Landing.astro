@@ -14,13 +14,14 @@ const screens = [
 ];
 ---
 <SiteLayout lang={lang} path={home} alternate={lang === 'id' ? '/' : '/id/'} title={lang === 'id' ? 'SalatSign — Layar informasi masjid' : 'SalatSign — Mosque prayer-time signage'} description={c.intro}>
-<header class="site-header wrap">
+<header class="site-header"><div class="wrap site-header-inner">
   <a class="wordmark" href={home} aria-label="SalatSign home"><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a>
   <nav aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}><a class="nav-link" href={privacy}>{c.privacy}</a><a class="nav-link" href={support}>{c.support}</a><a class="language-link" href={lang === 'id' ? '/' : '/id/'} lang={lang === 'id' ? 'en-AU' : 'id'}>{lang === 'id' ? 'EN' : 'ID'}</a><button class="theme-toggle" type="button" data-theme-toggle hidden aria-label={c.theme}><span class="theme-icon" aria-hidden="true">◐</span></button></nav>
+  </div>
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-line-art" data-hero-art aria-hidden="true" style="--spot-radius:23rem">
+    <div class="hero-line-art" data-hero-art aria-hidden="true" style="--spot-radius:20rem">
       <span class="hero-line-art__dim"></span>
       <span class="hero-line-art__glow"></span>
     </div>
@@ -57,7 +58,7 @@ const screens = [
   <section class="faq section-pad"><div class="wrap faq-grid"><div><p class="eyebrow">05 / {c.sections[4]}</p><h2>{c.faqTitle}</h2><p>{lang === 'id' ? 'Hal-hal yang sebaiknya diketahui sebelum digunakan.' : 'A few helpful details before you get started.'}</p></div><div class="faq-list">{c.faqs.map((faq) => <details><summary>{faq[0]}<span aria-hidden="true">＋</span></summary><p>{faq[1]}</p></details>)}</div></div></section>
   <section class="closing wrap"><p class="eyebrow">SALATSIGN · {lang === 'id' ? 'UNTUK MASJID' : 'FOR YOUR MOSQUE'}</p><h2>{c.closing}</h2><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a></section>
 </main>
-<footer class="site-footer"><div class="wrap footer-main"><a class="wordmark" href={home}><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><p>{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p><nav aria-label={lang === 'id' ? 'Tautan footer' : 'Footer links'}><a href={privacy}>{c.privacy}</a><a href={support}>{c.support}</a></nav></div><div class="wrap footer-credits"><span>© {new Date().getFullYear()} Rocky Tauhid</span><span>{lang === 'id' ? 'Kredit' : 'Credits'}: Tanzil · Saheeh International · Kementerian Agama RI · Amiri</span><span><a href="mailto:salatsign@rockytauhid.dev">salatsign@rockytauhid.dev</a></span></div></footer>
+<footer class="site-footer"><div class="wrap footer-layout"><a class="wordmark" href={home}><span class="brand-mark" aria-hidden="true">S</span><span>SalatSign</span></a><div class="footer-group footer-group--center"><p>{c.footerNote} <a href="https://github.com/rockytauhid/salat-sign-schedule" target="_blank" rel="noreferrer">{c.source} ↗</a></p><span class="footer-credits-text">{lang === 'id' ? 'Kredit' : 'Credits'}: Tanzil · Saheeh International · Kementerian Agama RI · Amiri</span></div><div class="footer-group footer-group--end"><a href="mailto:salatsign@rockytauhid.dev">salatsign@rockytauhid.dev</a><span>© {new Date().getFullYear()} Rocky Tauhid</span></div></div></footer>
 </SiteLayout>
 
 <script>
@@ -66,7 +67,7 @@ import { gsap } from 'gsap';
 const heroArt = document.querySelector<HTMLElement>('[data-hero-art]');
 if (heroArt) {
   const spotlightButton = document.querySelector<HTMLElement>('.hero-actions .store-button');
-  const FULL_SPOT_RADIUS = 23;
+  const FULL_SPOT_RADIUS = 20;
   const SMALL_SPOT_RADIUS = 12;
   const stackedQuery = window.matchMedia('(max-width: 800px)');
   const restingRadius = () => (stackedQuery.matches ? SMALL_SPOT_RADIUS : FULL_SPOT_RADIUS);
@@ -90,7 +91,7 @@ if (heroArt) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     // On small screens the artwork is shifted (see interaction.css) so the
     // moon/sun lands in the top-right corner; mirror that geometry here.
-    const artOffset = stackedQuery.matches ? 10.5 * rem : Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem);
+    const artOffset = stackedQuery.matches ? 10.5 * rem + 10 : Math.min(Math.max(window.innerWidth * 0.08, 2 * rem), 7 * rem) + 10;
     const bgLeft = stackedQuery.matches ? (bounds.width - 2986 * scale) * 0.65 : (bounds.width - 2986 * scale) / 2;
     const bgTop = bounds.height + artOffset - 900;
     return {
