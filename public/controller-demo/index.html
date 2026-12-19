@@ -6,28 +6,9 @@
 <meta name="color-scheme" content="dark" />
 <title>SalatSign Remote Controller</title>
 <link rel="stylesheet" href="./app.css" />
-<style>
-  /* Demo-only tweaks: make it feel like a real app preview, read-only */
-  html,body{height:100%}
-  body{padding:0;overflow:hidden}
-  .wrap{max-width:none;min-height:100%;padding:14px 14px 136px}
-  .demo-note{font-size:.72rem;color:var(--muted);margin:2px 0 0}
-  /* keep tabs clickable, make other controls inert but scrollable */
-  .demo-readonly button:not(.tab),
-  .demo-readonly input,
-  .demo-readonly select,
-  .demo-readonly textarea,
-  .demo-readonly .switch-hit,
-  .demo-readonly .order-pair,
-  .demo-readonly .btn-icon,
-  .demo-readonly .sheet-backdrop { pointer-events:none; }
-  /* allow scrolling inside the page */
-  .app-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-  .tabs.bottom-nav{max-width:none}
-  .topbar{padding-top:2px}
-</style>
+<link rel="stylesheet" href="./demo.css" />
 </head>
-<body>
+<body class="demo-body">
 <div class="app-scroll demo-readonly" id="appScroll">
 <div class="wrap">
   <div class="topbar">
@@ -40,7 +21,7 @@
       <div class="demo-note">Preview — read only</div>
     </div>
     <div class="topbar-actions">
-      <span class="pill active" style="margin:0">Live</span>
+      <span class="pill active demo-pill">Live</span>
     </div>
   </div>
 
@@ -176,7 +157,7 @@
         </div>
       </div>
       <button type="button" class="u-s5">+ Add slide</button>
-      <p class="sub u-s5" style="margin-top:14px">Slides rotate on the TV. Tap a slide on a real device to edit, reorder, or remove it.</p>
+      <p class="sub u-s5 demo-subnote">Slides rotate on the TV. Tap a slide on a real device to edit, reorder, or remove it.</p>
     </div>
     <!-- TAB: SCHEDULE -->
     <div id="pane-schedule" class="hidden">
@@ -186,7 +167,7 @@
         <select disabled><option selected>Fixed clock time (e.g. 13:00)</option></select>
         <div class="sitting-row"><span class="row-title">1st sitting</span><input type="text" value="13:00" readonly /><span class="pill idle">Main</span></div>
         <div class="sitting-row"><span class="row-title">2nd sitting</span><input type="text" value="13:45" readonly /><span class="pill idle">Extra</span></div>
-        <button type="button" class="secondary" style="margin-top:10px">+ Add sitting (max 3)</button>
+        <button type="button" class="secondary demo-block-btn">+ Add sitting (max 3)</button>
       </div>
 
       <div class="sec-head u-s2-head"><h2>Iqamah delays</h2></div>
@@ -204,9 +185,9 @@
         <div class="inset-row"><div class="row-main"><div class="row-title">Hijri day offset</div></div><select class="compact-select" disabled><option selected>0 (default)</option></select></div>
         <div class="inset-row"><div class="row-main"><div class="row-title">Change date at midnight</div><div class="row-meta">Off changes Hijri date at Maghrib</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="false"></button></span></div>
       </div>
-      <div class="inset-group u-s5 inset-pad" style="margin-top:10px">
+      <div class="inset-group u-s5 inset-pad demo-mt10">
         <div class="row-title">Prayer times (Brisbane)</div>
-        <div class="meta" style="margin-top:8px;display:grid;grid-template-columns:1fr auto;row-gap:6px">
+        <div class="meta demo-grid-meta">
           <span>Fajr</span><span>4:58 AM</span><span>Dhuhr</span><span>11:52 AM</span><span>Asr</span><span>3:15 PM</span><span>Maghrib</span><span>5:01 PM</span><span>Isha</span><span>6:24 PM</span>
         </div>
         <p class="sub u-s7">Shown on the TV as today’s schedule (AEST).</p>
@@ -221,7 +202,7 @@
         <div class="inset-row"><div class="row-main"><div class="row-title">Duration</div></div><select class="compact-select" disabled><option selected>60 min</option></select></div>
         <div class="inset-row inset-row-block">
           <div class="row-title u-s8">Daily prayers (optional)</div>
-          <div class="iq-row" style="margin-top:6px"><div class="row-main"><div class="row-title">Fajr</div><div class="row-meta">Silent during prayer · 20 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+          <div class="iq-row demo-mt6"><div class="row-main"><div class="row-title">Fajr</div><div class="row-meta">Silent during prayer · 20 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
           <div class="iq-row"><div class="row-main"><div class="row-title">Dhuhr</div><div class="row-meta">Silent during prayer · 15 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
           <div class="iq-row"><div class="row-main"><div class="row-title">Asr</div><div class="row-meta">Silent during prayer · 15 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
           <div class="iq-row"><div class="row-main"><div class="row-title">Maghrib</div><div class="row-meta">Silent during prayer · 10 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
@@ -257,7 +238,7 @@
       <div class="section-divider"></div>
       <div class="sec-head"><h2>Custom mosque logo</h2></div>
       <div class="inset-group inset-pad">
-        <div class="item-box" style="margin-top:0"><div class="row-title">mosque-logo.png</div><div class="meta">Custom emblem shown on the TV header</div></div>
+        <div class="item-box demo-mt0"><div class="row-title">mosque-logo.png</div><div class="meta">Custom emblem shown on the TV header</div></div>
         <button type="button" class="secondary u-s5">Upload mosque logo</button>
       </div>
     </div>
@@ -276,7 +257,7 @@
       <div class="section-divider"></div>
       <div class="sec-head"><h2>Paired phones</h2><span class="pill idle">2</span></div>
       <div class="inset-group inset-pad">
-        <div class="item-box" style="margin-top:0"><div class="flex-between"><div><div class="row-title">Imam's Phone</div><div class="meta">This device · paired</div></div><span class="pill active">Active</span></div></div>
+        <div class="item-box demo-mt0"><div class="flex-between"><div><div class="row-title">Imam's Phone</div><div class="meta">This device · paired</div></div><span class="pill active">Active</span></div></div>
         <div class="item-box"><div class="flex-between"><div><div class="row-title">Office Phone</div><div class="meta">Paired · can be revoked on TV</div></div><span class="pill idle">Paired</span></div></div>
         <p class="sub u-s5">Sign out only clears this browser. Revoke removes the phone and its password across all linked TVs.</p>
       </div>
@@ -284,7 +265,7 @@
       <div class="section-divider"></div>
       <div class="sec-head"><h2>Multi-TV group</h2><span class="pill idle">2 TVs</span></div>
       <div class="inset-group inset-pad">
-        <div class="item-box" style="margin-top:0"><div class="flex-between"><div><div class="row-title">Main Hall TV</div><div class="meta">This TV · 192.168.1.50</div></div><span class="pill active">Online</span></div></div>
+        <div class="item-box demo-mt0"><div class="flex-between"><div><div class="row-title">Main Hall TV</div><div class="meta">This TV · 192.168.1.50</div></div><span class="pill active">Online</span></div></div>
         <div class="item-box"><div class="flex-between"><div><div class="row-title">Foyer TV</div><div class="meta">Linked · 192.168.1.51</div></div><span class="pill active">Online</span></div></div>
         <button type="button" class="secondary u-s5">Sync TVs now</button>
         <p class="sub u-s5">Slides and settings sync automatically when saved. Use <strong>Sync TVs now</strong> if another TV was turned off during an edit.</p>
@@ -294,70 +275,10 @@
   </div>
 </div>
 </div>
-<script>
-  // Theme sync from parent site
-  function applyTheme(t){
-    const theme = t === 'light' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    const m=document.querySelector('meta[name=""color-scheme""]');
-    if(m) m.setAttribute('content', theme);
-  }
-  const qTheme = (()=>{ try { return new URLSearchParams(location.search).get('theme'); } catch(_) { return null; } })();
-  if (qTheme) applyTheme(qTheme);
-
-  // Minimal demo interactivity: tab switching + scroll reset. Everything else is read-only.
-  (function(){
-    const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
-    const panes = {
-      silent: document.getElementById('pane-silent'),
-      slides: document.getElementById('pane-slides'),
-      schedule: document.getElementById('pane-schedule'),
-      branding: document.getElementById('pane-branding'),
-      notice: document.getElementById('pane-notice')
-    };
-    const scroller = document.getElementById('appScroll');
-    function open(name, behavior){
-      Object.keys(panes).forEach(k => { panes[k].classList.toggle('hidden', k !== name); });
-      tabs.forEach(t => {
-        const on = t.dataset.tab === name;
-        t.classList.toggle('active', on);
-        if (on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
-      });
-      if (scroller) {
-        if (behavior === 'smooth') scroller.scrollTo({ top: 0, behavior: 'smooth' });
-        else scroller.scrollTop = 0;
-      }
-    }
-    tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab); }));
-    // allow only tab buttons to receive pointer events
-    tabs.forEach(t => { t.style.pointerEvents = 'auto'; });
-
-    // Autoplay demo: scroll Notice content, then switch to Slides.
-    let demoPlayed = false;
-    function playDemo(){
-      if (demoPlayed) return;
-      demoPlayed = true;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const slidesTab = document.querySelector('[data-tab="slides"]');
-      open('silent');
-      if (reduce) { open('slides'); return; }
-      setTimeout(() => {
-        if (scroller) scroller.scrollTo({ top: 420, behavior: 'smooth' });
-      }, 700);
-      setTimeout(() => {
-        if (slidesTab) slidesTab.click();
-      }, 1900);
-    }
-
-    window.addEventListener('message', function(e){
-      if (!e || !e.data) return;
-      if (e.data.type === 'set-theme') applyTheme(e.data.theme);
-      if (e.data.type === 'play-demo') playDemo();
-    });
-  })();
-</script>
+<script src="./demo.js" defer></script>
 </body>
 </html>
+
 
 
 

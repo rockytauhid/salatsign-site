@@ -1,0 +1,23 @@
+﻿.demo-body{height:100%;overflow:hidden;padding:0}
+.app-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.demo-body .wrap{max-width:none;min-height:100%;padding:14px 14px 136px}
+.demo-note{font-size:.72rem;color:var(--muted);margin:2px 0 0}
+/* read-only: allow tab clicks + scrolling only */
+.demo-readonly button:not(.tab),
+.demo-readonly input,
+.demo-readonly select,
+.demo-readonly textarea,
+.demo-readonly .switch-hit,
+.demo-readonly .order-pair,
+.demo-readonly .btn-icon,
+.demo-readonly .sheet-backdrop { pointer-events:none; }
+.demo-readonly .tab{pointer-events:auto}
+.demo-body .tabs.bottom-nav{max-width:none}
+.demo-body .topbar{padding-top:2px}
+.demo-pill{margin:0}
+.demo-block-btn{margin-top:10px}
+.demo-subnote{margin-top:14px}
+.demo-grid-meta{margin-top:8px;display:grid;grid-template-columns:1fr auto;row-gap:6px}
+.demo-mt10{margin-top:10px}
+.demo-mt6{margin-top:6px}
+.demo-mt0{margin-top:0}
