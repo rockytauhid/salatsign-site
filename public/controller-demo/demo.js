@@ -16,21 +16,17 @@ function applyTheme(t){
 const qTheme = (()=>{ try { return new URLSearchParams(location.search).get('theme'); } catch(_) { return null; } })();
 if (qTheme) applyTheme(qTheme);
 
-function open(name, behavior){
+function open(name){
   Object.keys(panes).forEach(k => { panes[k].classList.toggle('hidden', k !== name); });
   tabs.forEach(t => {
     const on = t.dataset.tab === name;
     t.classList.toggle('active', on);
     if (on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
   });
-  if (scroller) {
-    if (behavior === 'smooth') scroller.scrollTo({ top: 0, behavior: 'smooth' });
-    else scroller.scrollTop = 0;
-  }
 }
-tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab, 'smooth'); }));
+tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab); if (scroller) scroller.scrollTop = 0; }));
 
-// Autoplay demo: Notice (scroll down) -> switch to Slides and settle.
+// Autoplay demo: Notice tab, scroll from bottom to top.
 let demoPlayed = false;
 function smoothScrollTo(el, to, duration){
   return new Promise(resolve => {
@@ -49,20 +45,17 @@ function smoothScrollTo(el, to, duration){
     requestAnimationFrame(step);
   });
 }
-function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 async function playDemo(){
-  if (demoPlayed) return;
+  if (demoPlayed || !scroller) return;
   demoPlayed = true;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   open('silent');
-  if (reduce) { open('slides'); return; }
-  await sleep(900);
-  if (scroller) {
-    const target = Math.min(scroller.scrollHeight - scroller.clientHeight, Math.max(460, scroller.clientHeight * 0.75));
-    await smoothScrollTo(scroller, target, 1600);
-  }
-  await sleep(700);
-  open('slides', 'smooth');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bottom = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+  if (reduce || bottom < 2) { scroller.scrollTop = 0; return; }
+  scroller.scrollTop = bottom;
+  // slight delay so layout/iframe paint settles, then scroll up
+  await new Promise(r => setTimeout(r, 80));
+  await smoothScrollTo(scroller, 0, 1800);
 }
 
 window.addEventListener('message', function(e){
@@ -70,6 +63,3 @@ window.addEventListener('message', function(e){
   if (e.data.type === 'set-theme') applyTheme(e.data.theme);
   if (e.data.type === 'play-demo') { playDemo(); }
 });
-
-// Fallback: if opened directly (not iframe) allow manual demo via hash
-if (location.hash === '#demo') { setTimeout(playDemo, 400); }
