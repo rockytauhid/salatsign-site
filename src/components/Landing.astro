@@ -1,4 +1,4 @@
----
+﻿---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import type { en } from '../content';
 type Copy = typeof en;
@@ -54,7 +54,7 @@ const screens = [
   </section>
   <section class="features section-pad wrap" aria-labelledby="features-title"><div class="section-intro"><p class="eyebrow">02 / {c.sections[0]}</p><h2 id="features-title">{c.sections[2]}</h2><p>{c.featureIntro}</p></div><div class="feature-list">{c.features.map((f, i) => <article class="feature-row"><span class="feature-index">0{i + 1}</span><div><h3>{f[0]}</h3><p>{f[1]}</p></div><span class="feature-arrow" aria-hidden="true">↗</span></article>)}</div></section>
   <section class="quiet-band section-pad"><div class="wrap quiet-grid"><div><p class="eyebrow">03 / {c.sections[3]}</p><h2>{c.sections[3]}</h2><p>{lang === 'id' ? 'Tampilan meredup dan menjadi tenang selama waktu salat agar perhatian tetap terjaga.' : 'The display settles into a near-black screen during prayer, keeping the room calm and attention where it belongs.'}</p></div><div class="quiet-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">✳</span><span class="orbit-label">SILENT<br/>BY DESIGN</span></div></div></section>
-  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><img data-phone-controller src="/images/salatsign/dark/controller.png" alt={lang === 'id' ? 'Pengendali SalatSign melalui browser ponsel' : 'SalatSign phone controller in a mobile browser'} width="860" height="1800" loading="lazy"/></div></div><figcaption>{lang === 'id' ? 'Kelola tampilan melalui jaringan Wi-Fi masjid.' : 'Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
+  <section class="admin section-pad wrap" aria-labelledby="admin-title"><div class="admin-copy"><p class="eyebrow">04 / {c.adminEyebrow}</p><h2 id="admin-title">{c.adminTitle}</h2><p>{c.adminText}</p><ol>{c.steps.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol></div><figure class="phone-shot"><div class="phone-frame"><span class="phone-earpiece" aria-hidden="true"></span><div class="phone-screen"><iframe data-phone-controller class="phone-demo" src="/controller-demo/index.html" title={lang === 'id' ? 'Pratinjau pengendali SalatSign di ponsel' : 'SalatSign phone controller preview'} loading="lazy" tabindex="0"></iframe></div></div><figcaption>{lang === 'id' ? 'Coba pratinjau pengendali: ketuk menu bawah dan gulir. Kelola tampilan melalui Wi-Fi masjid.' : 'Try the controller preview: tap the bottom menu and scroll. Manage the display on your mosque Wi-Fi.'}</figcaption></figure></section>
   <section class="faq section-pad"><div class="wrap faq-grid"><div><p class="eyebrow">05 / {c.sections[4]}</p><h2>{c.faqTitle}</h2><p>{lang === 'id' ? 'Hal-hal yang sebaiknya diketahui sebelum digunakan.' : 'A few helpful details before you get started.'}</p></div><div class="faq-list">{c.faqs.map((faq) => <details><summary>{faq[0]}<span aria-hidden="true">＋</span></summary><p>{faq[1]}</p></details>)}</div></div></section>
   <section class="closing wrap"><p class="eyebrow">SALATSIGN · {lang === 'id' ? 'UNTUK MASJID' : 'FOR YOUR MOSQUE'}</p><h2>{c.closing}</h2><a class="store-button" aria-disabled="true">{c.soon}<span aria-hidden="true">↗</span></a></section>
 </main>
@@ -274,13 +274,57 @@ if (stack) {
       const image = card.querySelector<HTMLImageElement>('img');
       if (image) image.src = `/images/salatsign/${theme}/${card.dataset.key}.png`;
     });
-    const phoneImage = document.querySelector<HTMLImageElement>('[data-phone-controller]');
-    if (phoneImage) phoneImage.src = `/images/salatsign/${theme}/controller.png`;
+    const phoneDemo = document.querySelector<HTMLIFrameElement>('[data-phone-controller]');
+    if (phoneDemo?.contentWindow) phoneDemo.contentWindow.postMessage({ type: 'set-theme', theme }, '*');
   };
   new MutationObserver(updateThemeImages).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const resizeObserver = new ResizeObserver(() => arrange(false));
   resizeObserver.observe(deck);
+  const phoneDemo = document.querySelector<HTMLIFrameElement>('[data-phone-controller]');
+  phoneDemo?.addEventListener('load', updateThemeImages);
   updateThemeImages();
   arrange(false);
+
+  // When the showcase scrolls into view, peek the cards one by one from the top (like hover).
+  let stackIntroPlayed = false;
+  const playStackIntro = () => {
+    if (stackIntroPlayed || reducedMotion) return;
+    stackIntroPlayed = true;
+    order.forEach((key, i) => {
+      const card = cards.find((c) => c.dataset.key === key);
+      if (!card || key === order[0] || card.classList.contains('is-flying')) return;
+      const base = yFor(key);
+      gsap.timeline({ delay: i * 0.12 })
+        .to(card, { y: base - 20, duration: 0.22, ease: 'power2.out', overwrite: 'auto' })
+        .to(card, { y: base, duration: 0.28, ease: 'power2.inOut' });
+    });
+  };
+  const stackIntroObserver = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { playStackIntro(); stackIntroObserver.disconnect(); }
+  }, { threshold: 0.3 });
+  stackIntroObserver.observe(deck);
+
+  // When the phone controller scrolls into view, play a short demo: scroll Notice then open Slides.
+  if (phoneDemo) {
+    const playPhoneDemo = () => {
+      phoneDemo.contentWindow?.postMessage({ type: 'play-demo' }, '*');
+    };
+    const phoneDemoObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { playPhoneDemo(); phoneDemoObserver.disconnect(); }
+    }, { threshold: 0.35 });
+    phoneDemoObserver.observe(phoneDemo);
+    // Also trigger after iframe loads if already in view (iframe dedupes internally).
+    phoneDemo.addEventListener('load', () => {
+      const r = phoneDemo.getBoundingClientRect();
+      const inView = r.top < window.innerHeight && r.bottom > 0;
+      if (inView) playPhoneDemo();
+    });
+  }
 }
 </script>
+
+
+
+
+
+

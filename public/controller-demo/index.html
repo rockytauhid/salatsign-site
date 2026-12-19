@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>SalatSign Remote Controller</title>
+<link rel="stylesheet" href="./app.css" />
+<style>
+  /* Demo-only tweaks: make it feel like a real app preview, read-only */
+  html,body{height:100%}
+  body{padding:0;overflow:hidden}
+  .wrap{max-width:none;min-height:100%;padding:14px 14px 136px}
+  .demo-note{font-size:.72rem;color:var(--muted);margin:2px 0 0}
+  /* keep tabs clickable, make other controls inert but scrollable */
+  .demo-readonly button:not(.tab),
+  .demo-readonly input,
+  .demo-readonly select,
+  .demo-readonly textarea,
+  .demo-readonly .switch-hit,
+  .demo-readonly .order-pair,
+  .demo-readonly .btn-icon,
+  .demo-readonly .sheet-backdrop { pointer-events:none; }
+  /* allow scrolling inside the page */
+  .app-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .tabs.bottom-nav{max-width:none}
+  .topbar{padding-top:2px}
+</style>
+</head>
+<body>
+<div class="app-scroll demo-readonly" id="appScroll">
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-col">
+      <div class="brand-row">
+        <span class="online-dot online" aria-hidden="true"></span>
+        <h1>Salat<span>Sign</span> Remote</h1>
+      </div>
+      <div class="sub" id="statusLine">Connected to Main Hall TV · local Wi-Fi (Brisbane)</div>
+      <div class="demo-note">Preview — read only</div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill active" style="margin:0">Live</span>
+    </div>
+  </div>
+
+  <div id="app">
+    <nav class="tabs bottom-nav" aria-label="Main navigation">
+      <button type="button" class="tab active" id="tab-silent" aria-current="page" data-tab="silent">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Notice</span>
+      </button>
+      <button type="button" class="tab" id="tab-slides" data-tab="slides">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span>Slides</span>
+      </button>
+      <button type="button" class="tab" id="tab-schedule" data-tab="schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>Schedule</span>
+      </button>
+      <button type="button" class="tab" id="tab-branding" data-tab="branding">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span>Display</span>
+      </button>
+      <button type="button" class="tab" id="tab-notice" data-tab="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>
+        <span>TVs</span>
+      </button>
+    </nav>
+
+    <!-- TAB: NOTICE (live) -->
+    <div id="pane-silent">
+      <div class="live-banner">
+        <div class="live-top">
+          <div>
+            <div id="nowLiveHeadline" class="live-state-text">Schedule &amp; slides running</div>
+            <div class="row-meta">Show "Prayer in progress" on the TV now.</div>
+          </div>
+          <span class="pill idle">Inactive</span>
+        </div>
+        <div class="dur-strip">
+          <button type="button" class="dur-btn">15 min</button>
+          <button type="button" class="dur-btn">30 min</button>
+          <button type="button" class="dur-btn">45 min</button>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="sec-head">
+        <h2>Urgent notice</h2>
+        <span class="pill idle">None active</span>
+      </div>
+      <p class="sub u-s1">Full-screen alert over schedule and slides. Yields to Silent screen during prayer and expires automatically.</p>
+      <div class="flex-gap u-s1">
+        <button type="button" class="chip">Driveway blocked</button>
+        <button type="button" class="chip">Wudu closed</button>
+        <button type="button" class="chip">Keep clear</button>
+      </div>
+      <div class="inset-group inset-pad">
+        <label class="u-s3">Title</label>
+        <input type="text" value="Urgent Notice" readonly />
+        <label>Message</label>
+        <textarea readonly placeholder="Enter short urgent message...">Please keep the driveway clear for drop-off and pick-up.</textarea>
+        <div class="row">
+          <div>
+            <label>Duration</label>
+            <select disabled><option selected>10 minutes</option></select>
+          </div>
+          <div>
+            <label>Target TVs</label>
+            <select disabled><option selected>All TVs</option></select>
+          </div>
+        </div>
+        <button type="button">Send urgent notice</button>
+        <button type="button" class="secondary danger-outline u-s5">Clear notice</button>
+      </div>
+    </div>
+
+    <!-- TAB: SLIDES -->
+    <div id="pane-slides" class="hidden">
+      <div class="sec-head">
+        <h2>Slides &amp; rotation</h2>
+        <span class="pill idle">3 / 6 active</span>
+      </div>
+      <div class="inset-group">
+        <div class="inset-row">
+          <div class="row-main">
+            <div class="row-title">Main Prayer Schedule</div>
+            <div class="row-meta">Display duration on TV</div>
+          </div>
+          <span class="pin-badge">Pinned #1</span>
+        </div>
+        <div class="inset-row inset-row-block">
+          <div class="seg-ctrl" role="group" aria-label="Prayer schedule duration">
+            <button type="button" class="chip">30s</button>
+            <button type="button" class="chip sel">60s</button>
+            <button type="button" class="chip">90s</button>
+            <button type="button" class="chip">120s</button>
+          </div>
+        </div>
+        <div class="inset-row">
+          <div class="row-main">
+            <div class="row-title">Return to schedule after each slide</div>
+            <div class="row-meta">Schedule → slide → schedule</div>
+          </div>
+          <span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true" aria-label="Return to schedule after each slide"></button></span>
+        </div>
+
+        <div class="inset-row">
+          <div class="row-main">
+            <div class="row-title">Islamic Calendar</div>
+            <div class="row-meta">Upcoming Hijri dates · 15s</div>
+          </div>
+          <div class="row-actions">
+            <span class="pill active">On</span>
+          </div>
+        </div>
+        <div class="inset-row">
+          <div class="row-main">
+            <div class="row-title">Quran Verse</div>
+            <div class="row-meta">63 curated offline verses · 20s</div>
+          </div>
+          <div class="row-actions">
+            <span class="pill active">On</span>
+          </div>
+        </div>
+        <div class="inset-row">
+          <div class="row-main">
+            <div class="row-title">Friday Jumu'ah Reminder</div>
+            <div class="row-meta">Text slide · 15s</div>
+          </div>
+          <div class="row-actions">
+            <span class="pill active">On</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="u-s5">+ Add slide</button>
+      <p class="sub u-s5" style="margin-top:14px">Slides rotate on the TV. Tap a slide on a real device to edit, reorder, or remove it.</p>
+    </div>
+    <!-- TAB: SCHEDULE -->
+    <div id="pane-schedule" class="hidden">
+      <div class="sec-head"><h2>Friday Jumu'ah sittings</h2></div>
+      <div class="inset-group inset-pad">
+        <label class="u-s3">Calculation mode</label>
+        <select disabled><option selected>Fixed clock time (e.g. 13:00)</option></select>
+        <div class="sitting-row"><span class="row-title">1st sitting</span><input type="text" value="13:00" readonly /><span class="pill idle">Main</span></div>
+        <div class="sitting-row"><span class="row-title">2nd sitting</span><input type="text" value="13:45" readonly /><span class="pill idle">Extra</span></div>
+        <button type="button" class="secondary" style="margin-top:10px">+ Add sitting (max 3)</button>
+      </div>
+
+      <div class="sec-head u-s2-head"><h2>Iqamah delays</h2></div>
+      <p class="sub u-s1">Minutes after Adhan (0 = disabled).</p>
+      <div class="inset-group inset-pad">
+        <div class="iq-row"><div class="row-main"><div class="row-title">Fajr</div></div><div class="iq-chips"><span class="chip">0</span><span class="chip sel">10</span><span class="chip">15</span><span class="chip">20</span></div></div>
+        <div class="iq-row"><div class="row-main"><div class="row-title">Dhuhr</div></div><div class="iq-chips"><span class="chip">0</span><span class="chip">10</span><span class="chip sel">15</span><span class="chip">20</span></div></div>
+        <div class="iq-row"><div class="row-main"><div class="row-title">Asr</div></div><div class="iq-chips"><span class="chip">0</span><span class="chip sel">10</span><span class="chip">15</span><span class="chip">20</span></div></div>
+        <div class="iq-row"><div class="row-main"><div class="row-title">Maghrib</div></div><div class="iq-chips"><span class="chip">0</span><span class="chip sel">5</span><span class="chip">10</span><span class="chip">15</span></div></div>
+        <div class="iq-row"><div class="row-main"><div class="row-title">Isha</div></div><div class="iq-chips"><span class="chip">0</span><span class="chip sel">10</span><span class="chip">15</span><span class="chip">20</span></div></div>
+      </div>
+
+      <div class="sec-head u-s2-head"><h2>Hijri date adjustment</h2></div>
+      <div class="inset-group">
+        <div class="inset-row"><div class="row-main"><div class="row-title">Hijri day offset</div></div><select class="compact-select" disabled><option selected>0 (default)</option></select></div>
+        <div class="inset-row"><div class="row-main"><div class="row-title">Change date at midnight</div><div class="row-meta">Off changes Hijri date at Maghrib</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="false"></button></span></div>
+      </div>
+      <div class="inset-group u-s5 inset-pad" style="margin-top:10px">
+        <div class="row-title">Prayer times (Brisbane)</div>
+        <div class="meta" style="margin-top:8px;display:grid;grid-template-columns:1fr auto;row-gap:6px">
+          <span>Fajr</span><span>4:58 AM</span><span>Dhuhr</span><span>11:52 AM</span><span>Asr</span><span>3:15 PM</span><span>Maghrib</span><span>5:01 PM</span><span>Isha</span><span>6:24 PM</span>
+        </div>
+        <p class="sub u-s7">Shown on the TV as today’s schedule (AEST).</p>
+      </div>
+      <button type="button" class="u-s5">Save schedule</button>
+
+      <div class="section-divider"></div>
+      <div class="sec-head"><h2>Scheduled silent screen</h2></div>
+      <div class="inset-group">
+        <div class="inset-row"><div class="row-main"><div class="row-title">Friday Jumu'ah silent screen</div><div class="row-meta">Show "Jumu'ah in progress" automatically</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+        <div class="inset-row"><div class="row-main"><div class="row-title">Start before Jumu'ah</div></div><select class="compact-select" disabled><option selected>10 min</option></select></div>
+        <div class="inset-row"><div class="row-main"><div class="row-title">Duration</div></div><select class="compact-select" disabled><option selected>60 min</option></select></div>
+        <div class="inset-row inset-row-block">
+          <div class="row-title u-s8">Daily prayers (optional)</div>
+          <div class="iq-row" style="margin-top:6px"><div class="row-main"><div class="row-title">Fajr</div><div class="row-meta">Silent during prayer · 20 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+          <div class="iq-row"><div class="row-main"><div class="row-title">Dhuhr</div><div class="row-meta">Silent during prayer · 15 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+          <div class="iq-row"><div class="row-main"><div class="row-title">Asr</div><div class="row-meta">Silent during prayer · 15 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+          <div class="iq-row"><div class="row-main"><div class="row-title">Maghrib</div><div class="row-meta">Silent during prayer · 10 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+          <div class="iq-row"><div class="row-main"><div class="row-title">Isha</div><div class="row-meta">Silent during prayer · 15 min</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+        </div>
+      </div>
+      <button type="button" class="secondary u-s5">Save silent screen schedule</button>
+    </div>
+    <!-- TAB: DISPLAY -->
+    <div id="pane-branding" class="hidden">
+      <div class="sec-head"><h2>Mosque branding &amp; display</h2></div>
+      <div class="inset-group inset-pad">
+        <label class="u-s3">Mosque name</label>
+        <input type="text" value="Islamic Society of Jamboree Heights" readonly />
+        <label>Subtitle / tagline</label>
+        <input type="text" value="Please silence your phone" readonly />
+        <div class="row">
+          <div><label>Emblem preset</label><select disabled><option selected>Dome &amp; Crescent</option></select></div>
+          <div><label>Name font</label><select disabled><option selected>Modern Sans</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Language</label><select disabled><option selected>English</option></select></div>
+          <div><label>Theme mode</label><select disabled><option selected>Automatic (Day / Night)</option></select></div>
+        </div>
+        <label>Time format</label>
+        <select disabled><option selected>12-hour (AM/PM)</option></select>
+      </div>
+      <div class="inset-group u-s5">
+        <div class="inset-row"><div class="row-main"><div class="row-title">Arabic prayer names</div><div class="row-meta">Show Arabic labels beside English/Indonesian</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+        <div class="inset-row"><div class="row-main"><div class="row-title">Prayer-time alert banner (5 min)</div><div class="row-meta">Highlight prayer arrival silently for 5 minutes</div></div><span class="switch-hit"><button type="button" class="switch-btn" role="switch" aria-checked="true"></button></span></div>
+      </div>
+      <button type="button" class="u-s5">Save display settings</button>
+      <div class="section-divider"></div>
+      <div class="sec-head"><h2>Custom mosque logo</h2></div>
+      <div class="inset-group inset-pad">
+        <div class="item-box" style="margin-top:0"><div class="row-title">mosque-logo.png</div><div class="meta">Custom emblem shown on the TV header</div></div>
+        <button type="button" class="secondary u-s5">Upload mosque logo</button>
+      </div>
+    </div>
+
+    <!-- TAB: TVS -->
+    <div id="pane-notice" class="hidden">
+      <div class="sec-head"><h2>This TV &amp; phone</h2></div>
+      <div class="inset-group inset-pad">
+        <div class="row">
+          <div><label class="u-s3">TV name</label><input type="text" value="Main Hall TV" readonly /></div>
+          <div><label class="u-s3">Room group</label><input type="text" value="Main Hall" readonly /></div>
+        </div>
+        <button type="button" class="secondary">Save TV name &amp; room</button>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="sec-head"><h2>Paired phones</h2><span class="pill idle">2</span></div>
+      <div class="inset-group inset-pad">
+        <div class="item-box" style="margin-top:0"><div class="flex-between"><div><div class="row-title">Imam's Phone</div><div class="meta">This device · paired</div></div><span class="pill active">Active</span></div></div>
+        <div class="item-box"><div class="flex-between"><div><div class="row-title">Office Phone</div><div class="meta">Paired · can be revoked on TV</div></div><span class="pill idle">Paired</span></div></div>
+        <p class="sub u-s5">Sign out only clears this browser. Revoke removes the phone and its password across all linked TVs.</p>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="sec-head"><h2>Multi-TV group</h2><span class="pill idle">2 TVs</span></div>
+      <div class="inset-group inset-pad">
+        <div class="item-box" style="margin-top:0"><div class="flex-between"><div><div class="row-title">Main Hall TV</div><div class="meta">This TV · 192.168.1.50</div></div><span class="pill active">Online</span></div></div>
+        <div class="item-box"><div class="flex-between"><div><div class="row-title">Foyer TV</div><div class="meta">Linked · 192.168.1.51</div></div><span class="pill active">Online</span></div></div>
+        <button type="button" class="secondary u-s5">Sync TVs now</button>
+        <p class="sub u-s5">Slides and settings sync automatically when saved. Use <strong>Sync TVs now</strong> if another TV was turned off during an edit.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+<script>
+  // Theme sync from parent site
+  function applyTheme(t){
+    const theme = t === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    const m=document.querySelector('meta[name=""color-scheme""]');
+    if(m) m.setAttribute('content', theme);
+  }
+  const qTheme = (()=>{ try { return new URLSearchParams(location.search).get('theme'); } catch(_) { return null; } })();
+  if (qTheme) applyTheme(qTheme);
+
+  // Minimal demo interactivity: tab switching + scroll reset. Everything else is read-only.
+  (function(){
+    const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+    const panes = {
+      silent: document.getElementById('pane-silent'),
+      slides: document.getElementById('pane-slides'),
+      schedule: document.getElementById('pane-schedule'),
+      branding: document.getElementById('pane-branding'),
+      notice: document.getElementById('pane-notice')
+    };
+    const scroller = document.getElementById('appScroll');
+    function open(name, behavior){
+      Object.keys(panes).forEach(k => { panes[k].classList.toggle('hidden', k !== name); });
+      tabs.forEach(t => {
+        const on = t.dataset.tab === name;
+        t.classList.toggle('active', on);
+        if (on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+      });
+      if (scroller) {
+        if (behavior === 'smooth') scroller.scrollTo({ top: 0, behavior: 'smooth' });
+        else scroller.scrollTop = 0;
+      }
+    }
+    tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab); }));
+    // allow only tab buttons to receive pointer events
+    tabs.forEach(t => { t.style.pointerEvents = 'auto'; });
+
+    // Autoplay demo: scroll Notice content, then switch to Slides.
+    let demoPlayed = false;
+    function playDemo(){
+      if (demoPlayed) return;
+      demoPlayed = true;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const slidesTab = document.querySelector('[data-tab="slides"]');
+      open('silent');
+      if (reduce) { open('slides'); return; }
+      setTimeout(() => {
+        if (scroller) scroller.scrollTo({ top: 420, behavior: 'smooth' });
+      }, 700);
+      setTimeout(() => {
+        if (slidesTab) slidesTab.click();
+      }, 1900);
+    }
+
+    window.addEventListener('message', function(e){
+      if (!e || !e.data) return;
+      if (e.data.type === 'set-theme') applyTheme(e.data.theme);
+      if (e.data.type === 'play-demo') playDemo();
+    });
+  })();
+</script>
+</body>
+</html>
+
+
+
+
+
