@@ -1,7 +1,21 @@
-.demo-body{height:100%;overflow:hidden;padding:0}
-.app-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.demo-body .wrap{max-width:none;min-height:100%;padding:14px 14px 136px}
-.demo-note{font-size:.72rem;color:var(--muted);margin:2px 0 0}
+﻿html,body.demo-body{height:100%}
+body.demo-body{margin:0;overflow:hidden;padding:0}
+.app-scroll{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+.demo-body .wrap{max-width:none;min-height:100%;padding:12px 12px 128px}
+/* slightly smaller type to match real phone proportions inside preview */
+.demo-body{font-size:14px}
+.demo-body h1{font-size:1.05rem}
+.demo-body .sub{font-size:.8rem}
+.demo-body .card h2,.demo-body .sec-head h2{font-size:1.05rem}
+.demo-body .live-state-text{font-size:1.02rem}
+.demo-body label,.demo-body input,.demo-body select,.demo-body textarea,.demo-body button{font-size:.88rem}
+.demo-body .row-title{font-size:.88rem}
+.demo-body .row-meta,.demo-body .meta,.demo-body .slide-meta{font-size:.76rem}
+.demo-body .pill{font-size:.72rem}
+.demo-body .chip{font-size:.78rem;min-height:40px}
+.demo-body .dur-btn{min-height:42px;font-size:.86rem}
+.demo-body .tabs.bottom-nav .tab{font-size:.66rem}
+.demo-note{font-size:.68rem;color:var(--muted);margin:2px 0 0}
 /* read-only: allow tab clicks + scrolling only */
 .demo-readonly button:not(.tab),
 .demo-readonly input,

@@ -1,4 +1,4 @@
-const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+﻿const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
 const panes = {
   silent: document.getElementById('pane-silent'),
   slides: document.getElementById('pane-slides'),
@@ -28,28 +28,48 @@ function open(name, behavior){
     else scroller.scrollTop = 0;
   }
 }
-tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab); }));
+tabs.forEach(t => t.addEventListener('click', function(e){ e.preventDefault(); open(t.dataset.tab, 'smooth'); }));
 
-// Autoplay demo: scroll Notice content, then switch to Slides.
+// Autoplay demo: Notice (scroll down) -> switch to Slides and settle.
 let demoPlayed = false;
-function playDemo(){
+function smoothScrollTo(el, to, duration){
+  return new Promise(resolve => {
+    const start = el.scrollTop;
+    const max = Math.max(0, el.scrollHeight - el.clientHeight);
+    const dest = Math.min(max, Math.max(0, to));
+    const change = dest - start;
+    if (duration <= 0 || Math.abs(change) < 2) { el.scrollTop = dest; resolve(); return; }
+    const t0 = performance.now();
+    const ease = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    function step(now){
+      const p = Math.min(1, (now - t0) / duration);
+      el.scrollTop = start + change * ease(p);
+      if (p < 1) requestAnimationFrame(step); else resolve();
+    }
+    requestAnimationFrame(step);
+  });
+}
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+async function playDemo(){
   if (demoPlayed) return;
   demoPlayed = true;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const slidesTab = document.querySelector('[data-tab="slides"]');
   open('silent');
   if (reduce) { open('slides'); return; }
-  setTimeout(() => {
-    if (scroller) scroller.scrollTo({ top: 420, behavior: 'smooth' });
-  }, 700);
-  setTimeout(() => {
-    if (slidesTab) slidesTab.click();
-  }, 1900);
+  await sleep(900);
+  if (scroller) {
+    const target = Math.min(scroller.scrollHeight - scroller.clientHeight, Math.max(460, scroller.clientHeight * 0.75));
+    await smoothScrollTo(scroller, target, 1600);
+  }
+  await sleep(700);
+  open('slides', 'smooth');
 }
 
 window.addEventListener('message', function(e){
   if (!e || !e.data) return;
   if (e.data.type === 'set-theme') applyTheme(e.data.theme);
-  if (e.data.type === 'play-demo') playDemo();
+  if (e.data.type === 'play-demo') { playDemo(); }
 });
 
+// Fallback: if opened directly (not iframe) allow manual demo via hash
+if (location.hash === '#demo') { setTimeout(playDemo, 400); }
